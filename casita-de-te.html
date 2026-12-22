@@ -204,6 +204,14 @@ main{overflow:hidden}
 .send{margin-top:14px;width:100%}
 .status{font-size:1rem;text-align:center;margin-top:18px;color:var(--ink-soft);min-height:1.6em}
 .status.err{color:#a03c58}
+.fine{font-size:.86rem;line-height:1.5;color:var(--ink-soft);margin-top:10px}
+.fine a{color:var(--blue)}
+/* payment, on this page: Nexus's embedded form (nexusglobal.info/embed.js) */
+.pay{display:none;max-width:900px;margin:34px auto 0;padding:clamp(14px,3vw,28px);background:var(--paper-2);border-radius:6px;box-shadow:0 34px 70px rgba(29,44,87,.22)}
+.pay.on{display:block}
+.pay .back-link{border:0;background:none;padding:6px 0 14px;font-family:var(--sans);font-weight:600;font-size:.9rem;color:var(--blue);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#payment{min-height:420px}
+.pay,.ticket-wrap{scroll-margin-top:130px}
 
 /* ticket keepsake */
 .ticket-wrap{display:none}
@@ -258,6 +266,7 @@ main{overflow:hidden}
   .ticket{grid-template-columns:1fr}
   .ticket .stub{border-left:0;border-top:2px dashed #c5d0e4}
 }
+@media (min-width:641px) and (max-width:900px){.pc{aspect-ratio:6/5}}
 @media (prefers-reduced-motion:reduce){.paint{clip-path:none;opacity:1}}
 @media print{
   .bar,.hero,.note-sec,.night,.details-sec,.foot,.washes,.share,.studio .wrap > :not(.ticket-wrap){display:none!important}
@@ -431,7 +440,7 @@ main{overflow:hidden}
       <div class="center" id="buyHead">
         <p class="eyebrow">Tickets · $30 · only 40 seats</p>
         <h2 class="h2" id="seatTitle">Write us a postcard</h2>
-        <p class="lead">Fill in the back, choose your seats, and we'll send you on to NEXUS to finish. Your ticket comes back to you as a postcard.</p>
+        <p class="lead">Fill in the back, choose your seats and pay right here. Your ticket comes back to you as a postcard.</p>
         <div class="table" id="table" aria-hidden="true"></div>
         <p class="count" id="count">40 of 40 seats open</p>
       </div>
@@ -471,20 +480,26 @@ main{overflow:hidden}
               </div>
               <div class="field"><label for="name">From</label><input id="name" name="name" autocomplete="name" placeholder="your name" required /></div>
               <div class="field"><label for="email">Send my ticket to</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required /></div>
+              <div class="field"><label for="phone">Mobile</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="619 555 0123" required /></div>
               <div class="total"><span>Total</span><b id="total">$30</b></div>
               <button class="btn send" id="sendBtn" type="submit">Seal &amp; send ✉</button>
             </div>
           </form>
         </div>
         <p class="status" id="status" role="status"></p>
+        <p class="fine center">Fees are included. All sales are final. Tickets by <a href="https://nexusglobal.info" target="_blank" rel="noopener">Nexus</a>: <a href="https://nexusglobal.info/terms/" target="_blank" rel="noopener">terms</a> and <a href="https://nexusglobal.info/privacy/" target="_blank" rel="noopener">privacy</a>.</p>
+      </div>
+      <div class="pay" id="pay" aria-label="Payment">
+        <button class="back-link" type="button" id="payBack">Back to the postcard</button>
+        <div id="payment"></div>
       </div>
 
-      <!-- the ticket keepsake, shown when NEXUS sends people back here -->
+      <!-- the ticket keepsake, shown after payment and on later visits from the same phone -->
       <div class="ticket-wrap" id="ticketWrap">
         <div class="center">
           <p class="eyebrow">You're on the list</p>
           <h2 class="h2">See you at the casita</h2>
-          <p class="lead">Here's your postcard. Your NEXUS confirmation is in your inbox, and that's what we'll check at the door.</p>
+          <p class="lead">Here's your postcard to keep. Your live ticket is the QR code we scan at the door; it's in your email too.</p>
         </div>
         <div class="ticket" id="ticket">
           <div class="art">
@@ -501,7 +516,8 @@ main{overflow:hidden}
           </dl>
         </div>
         <div class="share">
-          <button class="btn" type="button" id="printTicket">Save as PDF</button>
+          <a class="btn" id="liveTicket" target="_blank" rel="noopener">Open my live ticket</a>
+          <button class="btn ghost" type="button" id="printTicket">Save the postcard</button>
           <button class="btn ghost" type="button" data-share>Invite a friend</button>
         </div>
       </div>
@@ -518,7 +534,7 @@ main{overflow:hidden}
       <div class="details">
         <div class="rv"><h3>When &amp; where</h3><p>Saturday, January 16, 6 to 9 PM.<br />Muñeca, 710 13th St #202, San Diego.</p></div>
         <div class="rv"><h3>What's included</h3><p>The acoustic set, journal pages, watercolor supplies, loose-leaf tea, light bites and fruit.</p></div>
-        <div class="rv"><h3>Tickets</h3><p>$30 per seat through NEXUS. Only 40 seats. Questions? <a href="contact.html">Write to us</a>.</p></div>
+        <div class="rv"><h3>Tickets</h3><p>$30 per seat, fees included, through NEXUS. Only 40 seats. All sales are final. Questions? <a href="contact.html">Write to us</a>.</p></div>
       </div>
       <div class="share rv">
         <button class="btn" type="button" data-share>Share the invitation</button>
@@ -537,30 +553,24 @@ main{overflow:hidden}
 </footer>
 
 <script src="assets/site.js"></script>
+<script src="https://nexusglobal.info/embed.js"></script>
 <script>
 /* ════════════════════════════════════════════════════════════
-   Casita de Té settings. Update these, nothing else.
-   CHECKOUT_URL: the NEXUS ticket checkout link for this event.
-     The page adds ?quantity=&name=&email= to it when someone sends
-     their postcard. Set NEXUS's "after payment" redirect to
-       https://nicolehernandez.co/casita-de-te.html?ticket=confirmed&seats={qty}&name={name}
-     and buyers land back here on their postcard ticket.
-   SEATS_SOLD: update as seats sell (the table fills its cups).
+   Tickets run on Nexus. This page asks Nexus for the price, the seats left
+   and the payment form (https://nexusglobal.info/embed.js), so nothing here
+   needs updating as seats sell.
+   To change the price, seats or closing time: nexus-app, docs/WHITE-LABEL.md.
    ════════════════════════════════════════════════════════════ */
 const CASITA = {
-  CHECKOUT_URL: '',
+  EVENT: 'casita-de-te-2027',
   SEATS_TOTAL: 40,
-  SEATS_SOLD: 0,
-  PRICE: 30,
+  PRICE: 30,          // shown until Nexus answers with the live price
   MAX_PER_ORDER: 4
 };
 
 (() => {
-  const left = Math.max(0, CASITA.SEATS_TOTAL - CASITA.SEATS_SOLD);
-  const soldOut = left === 0;
-  const params = new URLSearchParams(location.search);
-  const confirmed = params.get('ticket') === 'confirmed';
-  const mine = confirmed ? Math.min(CASITA.MAX_PER_ORDER, Math.max(1, parseInt(params.get('seats'), 10) || 1)) : 0;
+  let price = CASITA.PRICE, maxQty = CASITA.MAX_PER_ORDER, onSale = true, pay = null;
+  const usd = n => '$' + (Number.isInteger(n) ? n : n.toFixed(2));
 
   // ── watercolor washes paint themselves in as you scroll ──
   const pio = new IntersectionObserver(es => es.forEach(e => {
@@ -572,11 +582,14 @@ const CASITA = {
   const table = document.getElementById('table');
   for (let i = 0; i < CASITA.SEATS_TOTAL; i++) {
     const c = document.createElement('div');
-    c.className = 'cup' + (i < CASITA.SEATS_SOLD ? ' taken' : '');
+    c.className = 'cup';
     table.appendChild(c);
   }
-  document.getElementById('count').textContent = soldOut ? 'The casita is full' : `${left} of ${CASITA.SEATS_TOTAL} seats open`;
-  document.querySelector('[data-seats-text]').textContent = soldOut ? 'The casita is full' : (left < 15 ? `Only ${left} seats left` : `${CASITA.SEATS_TOTAL} seats at the table`);
+  function seats(left) {
+    [...table.children].forEach((c, i) => c.classList.toggle('taken', i < CASITA.SEATS_TOTAL - left));
+    document.getElementById('count').textContent = left ? `${left} of ${CASITA.SEATS_TOTAL} seats open` : 'The casita is full';
+    document.querySelector('[data-seats-text]').textContent = !left ? 'The casita is full' : left === 1 ? 'Only 1 seat left' : left < 15 ? `Only ${left} seats left` : `${CASITA.SEATS_TOTAL} seats at the table`;
+  }
 
   // ── the postcard ──
   const pc = document.getElementById('pc');
@@ -585,9 +598,8 @@ const CASITA = {
   const totalEl = document.getElementById('total');
   const status = document.getElementById('status');
   const sendBtn = document.getElementById('sendBtn');
-  const maxQty = Math.min(CASITA.MAX_PER_ORDER, left);
   let qty = 1;
-  const render = () => { qtyEl.textContent = qty; totalEl.textContent = '$' + (qty * CASITA.PRICE); };
+  const render = () => { qtyEl.textContent = qty; totalEl.textContent = usd(qty * price); };
   document.getElementById('minus').onclick = () => { qty = Math.max(1, qty - 1); render(); };
   document.getElementById('plus').onclick = () => { qty = Math.min(Math.max(1, maxQty), qty + 1); render(); };
   render();
@@ -598,44 +610,74 @@ const CASITA = {
   const io = new IntersectionObserver(en => { if (en[0].isIntersecting) { setTimeout(flip, 1400); io.disconnect(); } }, { threshold: .55 });
   io.observe(pc);
 
-  if (soldOut) { sendBtn.disabled = true; sendBtn.textContent = 'The casita is full'; }
+  // ── live from Nexus: price, seats left, on sale or not ──
+  async function refresh() {
+    if (!window.NexusTickets) return;
+    const ev = await NexusTickets.event(CASITA.EVENT);
+    if (ev.state === 'on_sale') {
+      onSale = true; price = ev.price;
+      if (ev.left != null) { seats(ev.left); maxQty = Math.min(ev.limit, ev.left); }
+      qty = Math.min(qty, maxQty); render();
+    } else if (ev.state === 'closed') {
+      // Nexus stops selling when the seats run out, or when the evening starts
+      const over = Date.now() >= Date.parse('2027-01-16T18:00:00-08:00');
+      onSale = false;
+      if (!over) seats(0); else document.getElementById('count').textContent = 'Ticket sales have closed';
+      sendBtn.textContent = over ? 'Sales have closed' : 'The casita is full';
+    }
+    sendBtn.disabled = !onSale;
+  }
+  refresh();
 
   form.addEventListener('submit', e => {
     e.preventDefault();
     status.className = 'status';
-    const name = form.name.value.trim();
-    const email = form.email.value.trim();
-    if (!name || !/^\S+@\S+\.\S+$/.test(email)) {
-      status.className = 'status err';
-      status.textContent = 'Add your name and an email so your ticket knows where to go.';
-      (name ? form.email : form.name).focus();
-      return;
-    }
-    if (!CASITA.CHECKOUT_URL) {
-      status.textContent = 'Ticket sales open very soon. Check back shortly, your seat is waiting.';
-      return;
-    }
-    sendBtn.textContent = 'Sealing…';
-    pc.style.transition = 'transform .9s cubic-bezier(.6,0,.2,1), opacity .9s';
-    pc.style.transform = (pc.classList.contains('flip') ? 'rotateY(180deg) ' : '') + 'translateY(-40px) rotate(-4deg) scale(.92)';
-    pc.style.opacity = '.4';
-    const url = new URL(CASITA.CHECKOUT_URL);
-    url.searchParams.set('quantity', qty);
-    url.searchParams.set('name', name);
-    url.searchParams.set('email', email);
-    setTimeout(() => { location.href = url.href; }, 800);
+    const d = { name: form.elements.name.value.trim(), email: form.email.value.trim(), phone: form.phone.value.trim() };
+    const fail = (msg, field) => { status.className = 'status err'; status.textContent = msg; if (field) form.elements[field].focus(); };
+    if (!window.NexusTickets) return fail('The box office didn\'t load. Refresh the page, and pause your ad blocker if you use one.');
+    const wrong = NexusTickets.check(d);
+    if (wrong) return fail(wrong.message, wrong.field);
+    if (sendBtn.disabled) return;
+    sendBtn.disabled = true; sendBtn.textContent = 'Sealing…'; status.textContent = 'Saving your seats…';
+    const panel = document.getElementById('pay');
+    panel.classList.add('on');   // the payment form needs a visible box to load into
+    NexusTickets.checkout({ event: CASITA.EVENT, quantity: qty, ...d, mount: '#payment', onComplete: t => { pay = null; paid(t); refresh(); } })
+      .then(p => {
+        pay = p; status.textContent = '';
+        document.getElementById('buy').style.display = 'none';
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      })
+      .catch(err => { panel.classList.remove('on'); fail(err.message); if (err.soldOut) refresh(); })
+      .finally(() => { sendBtn.textContent = 'Seal & send ✉'; sendBtn.disabled = !onSale; });
   });
+  document.getElementById('payBack').onclick = () => {
+    if (pay) pay.close();   // frees the seats for someone else
+    pay = null;
+    document.getElementById('pay').classList.remove('on');
+    document.getElementById('buy').style.display = '';
+    document.getElementById('buy').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
 
-  // ── back from NEXUS: show the postcard ticket ──
-  if (confirmed) {
-    document.getElementById('buy').style.display = 'none';
-    document.getElementById('buyHead').style.display = 'none';
+  // ── the postcard ticket ──
+  const KEY = 'casita_ticket';
+  function showTicket(t) {
     document.getElementById('ticketWrap').classList.add('on');
-    const n = (params.get('name') || '').slice(0, 60);
-    if (n) document.getElementById('tName').textContent = n;
-    document.getElementById('tSeats').textContent = mine;
-    setTimeout(() => document.getElementById('seat').scrollIntoView({ behavior: 'smooth' }), 400);
+    document.getElementById('tName').textContent = t.name || 'a dear friend';
+    document.getElementById('tSeats').textContent = t.quantity;
+    document.getElementById('liveTicket').href = t.url;
   }
+  function paid(t) {
+    try { localStorage.setItem(KEY, JSON.stringify(t)); } catch (e) {}
+    document.getElementById('pay').classList.remove('on');
+    document.getElementById('buyHead').style.display = 'none';
+    showTicket(t);
+    document.getElementById('ticketWrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  // back again on the same phone: the postcard is still here, under the form
+  try {
+    const t = JSON.parse(localStorage.getItem(KEY));
+    if (t && /^https:\/\/nexusglobal\.info\/#\/ticket\//.test(t.url)) showTicket(t);
+  } catch (e) {}
   document.getElementById('printTicket').onclick = () => print();
 
   // ── sharing: always the clean invitation link ──
