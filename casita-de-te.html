@@ -189,11 +189,11 @@ main{overflow:hidden}
 .front .greet b{display:block;font-family:var(--frak);font-weight:400;font-size:clamp(2.6rem,9vw,6rem);line-height:.95}
 .front .turn{position:absolute;top:5%;right:4%;font-family:var(--sans);font-weight:600;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--paper-2);background:rgba(14,40,90,.3);padding:8px 14px;border-radius:999px;border:0;cursor:pointer}
 
-.back{display:grid;grid-template-columns:1.15fr 1px 1fr;gap:clamp(14px,2.4vw,30px);padding:clamp(18px,3.4vw,38px)}
-.back .divider{background:repeating-linear-gradient(#c5d0e4 0 7px, transparent 7px 12px)}
-.back .msg{display:flex;flex-direction:column;min-width:0}
-.back .msg h3{font-family:var(--script);font-weight:400;font-size:clamp(2rem,4.6vw,3.2rem);line-height:1;color:var(--blue);margin:4px 0 8px}
-.back .msg p{font-style:italic;font-size:clamp(.92rem,1.6vw,1.05rem);line-height:1.7;color:var(--ink-soft)}
+.back{display:grid;grid-template:'head rule post' auto 'who rule post' auto 'who rule msg' 1fr 'settle rule msg' auto / 1fr 1px 1.1fr;gap:0 clamp(14px,2.4vw,30px);padding:clamp(18px,3.4vw,38px)}
+.back .head{grid-area:head;min-width:0}.back .who{grid-area:who;min-width:0}.back .post{grid-area:post}.back .settle{grid-area:settle}
+.back .divider{grid-area:rule;background:repeating-linear-gradient(#c5d0e4 0 7px, transparent 7px 12px)}
+.back .msg{grid-area:msg;display:flex;flex-direction:column;min-width:0}
+.back h3{font-family:var(--script);font-weight:400;font-size:clamp(2rem,4.6vw,3.2rem);line-height:1;color:var(--blue);margin:4px 0 8px}
 .back-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px}
 .turn-back{border:0;border-radius:999px;padding:9px 14px;font:600 .72rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);background:rgba(143,187,236,.28);cursor:pointer}
 .turn-back:hover{background:rgba(143,187,236,.5)}
@@ -208,13 +208,12 @@ main{overflow:hidden}
 .note-foot button[disabled]{opacity:.6;cursor:default}
 .note-said{flex-basis:100%;min-height:0}.note-said.err{color:#a03c58}
 .ticket .stub .wrote{font-family:'Homemade Apple',cursive;font-size:.92rem;line-height:1.9;white-space:pre-line;overflow-wrap:anywhere}
-.qty{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:10px}
+.qty{display:flex;align-items:center;gap:12px;margin-top:18px}
 .qty span{font-family:var(--sans);font-weight:600;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
 .qty button{width:38px;aspect-ratio:1;border-radius:50%;border:1.5px solid var(--blue);background:none;color:var(--blue);font-size:1.2rem;cursor:pointer;line-height:1}
 .qty button:hover{background:var(--blue);color:var(--paper-2)}
-.qty output{font-family:var(--frak);font-size:2.4rem;color:var(--blue);min-width:1.2em;text-align:center}
-.back .addr{display:flex;flex-direction:column;min-width:0}
-.stamp-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:auto}
+.qty output{font-family:var(--read);font-weight:500;font-size:1.8rem;line-height:1;color:var(--blue);min-width:1.2em;text-align:center}
+.stamp-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
 .postmark{width:clamp(70px,11vw,104px);aspect-ratio:1;color:var(--ink-soft);opacity:.7;transform:rotate(-12deg)}
 .field{margin-top:clamp(8px,1.4vw,14px)}
 .field label{display:block;font-family:var(--sans);font-weight:600;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
@@ -282,12 +281,13 @@ main{overflow:hidden}
   .pc .face{position:relative;inset:auto;grid-area:1/1;min-width:0}
   .front svg use:last-child{transform:scale(.74);transform-origin:50% 38%}
   .front .greet{bottom:24%}
-  .back{grid-template-columns:1fr;gap:16px}
-  .back .divider{height:1px;background:repeating-linear-gradient(90deg,#c5d0e4 0 7px, transparent 7px 12px)}
+  .back{grid-template:'head' 'who' 'rule' 'post' 'msg' 'settle' / 1fr}
+  .back .divider{height:1px;margin:20px 0 16px;background:repeating-linear-gradient(90deg,#c5d0e4 0 7px, transparent 7px 12px)}
   .ticket{grid-template-columns:1fr}
   .ticket .stub{border-left:0;border-top:2px dashed #c5d0e4}
 }
-@media (min-width:641px) and (max-width:900px){.pc{aspect-ratio:6/5}}
+@media (min-width:641px) and (max-width:1000px){.pc{aspect-ratio:6/5}}
+@media (min-width:641px) and (max-width:780px){.pc{aspect-ratio:1/1}}
 @media (prefers-reduced-motion:reduce){.paint{clip-path:none;opacity:1}.pc{transition:none}}
 @media print{
   .bar,.hero,.note-sec,.night,.details-sec,.foot,.washes,.sheet,.living,.figure,.share,.studio .wrap > :not(.ticket-wrap){display:none!important}
@@ -476,16 +476,14 @@ main{overflow:hidden}
             <div class="greet"><small>greetings from</small><b>Casita de Té</b><small>Muñeca · San Diego · Jan 16</small></div>
           </div>
           <form class="face back" id="form" novalidate>
-            <div class="msg">
+            <div class="head">
               <div class="back-top"><span class="eyebrow">Casita de Té · Jan 16</span><button class="turn-back" type="button" id="turnBack">turn over ↺</button></div>
               <h3>Save me a seat</h3>
-              <label class="dear" for="noteText">Dear Nicole,</label>
-              <textarea class="lines" id="noteText" name="note" maxlength="400" placeholder="Tap to write me a note, a reflection, or what you're ready to set down" aria-describedby="noteHint"></textarea>
-              <div class="note-foot">
-                <span id="noteHint">Optional. It comes to me, and back to you on your ticket.</span>
-                <button type="button" id="noteOnly" hidden>Send just the note</button>
-                <span class="note-said" id="noteSaid" role="status"></span>
-              </div>
+            </div>
+            <div class="who">
+              <div class="field"><label for="name">From</label><input id="name" name="name" autocomplete="name" placeholder="your name" required /></div>
+              <div class="field"><label for="email">Send my ticket to</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required /></div>
+              <div class="field"><label for="phone">Mobile</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="619 555 0123" required /></div>
               <div class="qty">
                 <span>Seats</span>
                 <button type="button" id="minus" aria-label="One fewer seat">−</button>
@@ -494,7 +492,7 @@ main{overflow:hidden}
               </div>
             </div>
             <div class="divider" aria-hidden="true"></div>
-            <div class="addr">
+            <div class="post">
               <div class="stamp-row">
                 <svg class="postmark" viewBox="0 0 100 100" aria-hidden="true">
                   <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="2"/>
@@ -506,9 +504,17 @@ main{overflow:hidden}
                 </svg>
                 <div class="stamp layers" aria-hidden="true" style="margin-left:0"><div><b>Layers</b><small>Reimagined</small></div></div>
               </div>
-              <div class="field"><label for="name">From</label><input id="name" name="name" autocomplete="name" placeholder="your name" required /></div>
-              <div class="field"><label for="email">Send my ticket to</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required /></div>
-              <div class="field"><label for="phone">Mobile</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="619 555 0123" required /></div>
+            </div>
+            <div class="msg">
+              <label class="dear" for="noteText">Dear Nicole,</label>
+              <textarea class="lines" id="noteText" name="note" maxlength="400" placeholder="Tap to write me a note, a reflection, or what you're ready to set down" aria-describedby="noteHint"></textarea>
+              <div class="note-foot">
+                <span id="noteHint">Optional. It comes to me, and back to you on your ticket.</span>
+                <button type="button" id="noteOnly" hidden>Send just the note</button>
+                <span class="note-said" id="noteSaid" role="status"></span>
+              </div>
+            </div>
+            <div class="settle">
               <div class="total"><span>Total</span><b id="total">$30</b></div>
               <button class="btn send" id="sendBtn" type="submit">Seal &amp; send ✉</button>
             </div>
@@ -710,7 +716,7 @@ const CASITA = {
     say('Your note is on its way to me. Thank you.');
   };
   document.getElementById('writeBack').onclick = () => {
-    flip(); pc.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    flip(); noteEl.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center' });
     noteEl.focus({ preventScroll: true });
   };
   document.getElementById('payBack').onclick = () => {
