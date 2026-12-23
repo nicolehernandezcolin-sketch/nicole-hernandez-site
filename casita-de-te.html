@@ -81,6 +81,12 @@ body::after{
 .sheet{display:none}
 @media (max-width:720px){.washes{display:none}.sheet{display:block;position:fixed;inset:0;z-index:0;pointer-events:none}.sheet svg{width:100%;height:100%;display:block}}
 @keyframes breathe{to{transform:scale(1.1) rotate(5deg)}}
+/* living watercolor (assets/casita-paint.js); the still washes above are only for browsers that can't run it */
+.living{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.paints .washes,.paints .sheet{display:none}
+.figure{position:relative;z-index:1;mix-blend-mode:multiply;height:min(86svh,760px);margin:-20px 0 -40px}
+.figure canvas{width:100%;height:100%;display:block}
+@media (max-width:720px){.figure{height:min(76svh,118vw)}}
 
 section{position:relative}
 main{overflow:hidden}
@@ -127,7 +133,7 @@ main{overflow:hidden}
 .facts dt{font-family:var(--sans);font-weight:600;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
 .facts dd{font-size:1.05rem;line-height:1.45;margin-bottom:8px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.seats-mini{font-family:var(--sans);font-size:.8rem;letter-spacing:.08em;color:var(--ink-soft);margin-top:14px}
+.seats-mini{font-family:var(--sans);font-size:.8rem;letter-spacing:.08em;color:var(--ink);margin-top:14px}
 
 /* ═════ the note: back of a postcard ═════ */
 .note-sec{padding:clamp(70px,10vw,120px) 0}
@@ -270,7 +276,7 @@ main{overflow:hidden}
 @media (min-width:641px) and (max-width:900px){.pc{aspect-ratio:6/5}}
 @media (prefers-reduced-motion:reduce){.paint{clip-path:none;opacity:1}}
 @media print{
-  .bar,.hero,.note-sec,.night,.details-sec,.foot,.washes,.sheet,.share,.studio .wrap > :not(.ticket-wrap){display:none!important}
+  .bar,.hero,.note-sec,.night,.details-sec,.foot,.washes,.sheet,.living,.figure,.share,.studio .wrap > :not(.ticket-wrap){display:none!important}
   body::after{display:none}
 }
 </style>
@@ -376,6 +382,9 @@ main{overflow:hidden}
     </div>
   </section>
 
+  <!-- ═════ the figure: paint gathering into someone sitting still, listening ═════ -->
+  <div class="figure" data-figure="A watercolor of a woman with long curls, seated and curled around her knees, the blue paint slowly spreading around her"></div>
+
   <!-- ═════ the note ═════ -->
   <section class="note-sec" id="note">
     <div class="washes" aria-hidden="true">
@@ -399,9 +408,9 @@ main{overflow:hidden}
           <p class="eyebrow" style="margin-top:6px">What's waiting at your seat</p>
           <ul class="ways">
             <li><svg class="dot" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="url(#pool)" filter="url(#watercolor)"/></svg><div><b>An acoustic set</b><span><em>Layers</em>, reimagined, and a few new songs.</span></div></li>
-            <li><svg class="dot" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="url(#pool3)" filter="url(#watercolor)"/></svg><div><b>Guided journaling</b><span>Gentle prompts between songs, and a letter to yourself.</span></div></li>
+            <li><svg class="dot" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="url(#pool3)" filter="url(#watercolor)"/></svg><div><b>Postcards</b><span>Gentle journaling prompts between songs, and a postcard to write to yourself or someone you love.</span></div></li>
             <li><svg class="dot" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="url(#pool2)" filter="url(#watercolor)"/></svg><div><b>Watercolor</b><span>Blue paints and paper. No lesson, just let your brush move with the music.</span></div></li>
-            <li><svg class="dot" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="url(#pool)" filter="url(#watercolor)"/></svg><div><b>Loose-leaf tea</b><span>Poured at the table, with light bites and fruit.</span></div></li>
+            <li><svg class="dot" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="url(#pool)" filter="url(#watercolor)"/></svg><div><b>Loose-leaf tea</b><span>Poured at the table, all evening.</span></div></li>
           </ul>
         </div>
       </article>
@@ -419,8 +428,8 @@ main{overflow:hidden}
         <li class="rv"><time>6:00 PM</time><h3>Arrive &amp; settle in</h3><p>Find your seat and your paints. Your first cup of tea is poured for you.</p></li>
         <li class="rv"><time>6:30 PM</time><h3>Setting the intention</h3><p>A welcome, a breath together, and the story of <em>Layers</em>.</p></li>
         <li class="rv"><time>6:45 PM</time><h3>The first set</h3><p>Acoustic songs with journaling prompts in between.</p></li>
-        <li class="rv"><time>7:25 PM</time><h3>A second steep</h3><p>Fresh tea, a bite to eat, and time to paint and talk.</p></li>
-        <li class="rv"><time>7:45 PM</time><h3>The second set</h3><p>New songs and a letter to yourself.</p></li>
+        <li class="rv"><time>7:25 PM</time><h3>A second steep</h3><p>Fresh tea, and time to paint and talk.</p></li>
+        <li class="rv"><time>7:45 PM</time><h3>The second set</h3><p>New songs and a postcard to yourself.</p></li>
         <li class="rv"><time>8:30 PM</time><h3>Closing the casita</h3><p>One last song and an optional share.</p></li>
       </ol>
     </div>
@@ -533,7 +542,7 @@ main{overflow:hidden}
       </div>
       <div class="details">
         <div class="rv"><h3>When &amp; where</h3><p>Saturday, January 16, 6 to 9 PM.<br />Muñeca, 710 13th St #202, San Diego.</p></div>
-        <div class="rv"><h3>What's included</h3><p>The acoustic set, journal pages, watercolor supplies, loose-leaf tea, light bites and fruit.</p></div>
+        <div class="rv"><h3>What's included</h3><p>The acoustic set, postcards, watercolor supplies and loose-leaf tea.</p></div>
         <div class="rv"><h3>Tickets</h3><p>$30 per seat, fees included, through NEXUS. Only 40 seats. All sales are final. Questions? <a href="contact.html">Write to us</a>.</p></div>
       </div>
       <div class="share rv">
@@ -553,6 +562,7 @@ main{overflow:hidden}
 </footer>
 
 <script src="assets/site.js"></script>
+<script src="assets/casita-paint.js"></script>
 <script src="https://nexusglobal.info/embed.js"></script>
 <script>
 /* ════════════════════════════════════════════════════════════
@@ -573,7 +583,7 @@ const CASITA = {
   const usd = n => '$' + (Number.isInteger(n) ? n : n.toFixed(2));
 
   // ── on a phone the page washes fall outside the screen, so one painted sheet stays behind everything, like on the ticket ──
-  if (innerWidth <= 720) {
+  if (innerWidth <= 720 && !document.documentElement.classList.contains('paints')) {
     const pools = [['pool2', 30, 110, 190, 150], ['pool3', 390, 270, 110, 130], ['pool2', 405, 520, 130, 150], ['pool', 5, 570, 100, 150], ['pool3', 90, 800, 170, 90], ['pool', 370, 790, 170, 95]];
     const sheet = document.createElement('div');
     sheet.className = 'sheet'; sheet.setAttribute('aria-hidden', 'true');
