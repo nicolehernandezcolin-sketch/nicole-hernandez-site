@@ -674,7 +674,7 @@ const CASITA = {
   // back again on the same phone: the postcard is still here, under the form
   try {
     const t = JSON.parse(localStorage.getItem(KEY));
-    if (t && /^https:\/\/nexusglobal\.info\/#\/ticket\//.test(t.url)) showTicket(t);
+    if (t && /^https:\/\/nexusglobal\.info\/(#\/ticket\/|ticket\/#)/.test(t.url)) showTicket(t);
   } catch (e) {}
   document.getElementById('printTicket').onclick = () => print();
 
