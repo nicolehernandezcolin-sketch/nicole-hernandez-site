@@ -193,6 +193,10 @@ main{overflow:hidden}
 .back .msg{display:flex;flex-direction:column;min-width:0}
 .back .msg h3{font-family:var(--script);font-weight:400;font-size:clamp(2rem,4.6vw,3.2rem);line-height:1;color:var(--blue);margin:4px 0 8px}
 .back .msg p{font-style:italic;font-size:clamp(.92rem,1.6vw,1.05rem);line-height:1.7;color:var(--ink-soft)}
+.back-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px}
+.turn-back{border:0;border-radius:999px;padding:9px 14px;font:600 .72rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);background:rgba(143,187,236,.28);cursor:pointer}
+.turn-back:hover{background:rgba(143,187,236,.5)}
+.front{cursor:pointer}#teacup{overflow:visible}
 .back .msg .dear{font-family:var(--script);font-style:normal;font-size:1.9rem;line-height:1.1;color:var(--blue)}
 .lines{flex:1;display:block;width:100%;min-height:136px;margin-top:4px;padding:0 4px;border:0;border-radius:4px;resize:none;outline:none;color:var(--ink);
   font:400 1rem/34px 'Homemade Apple',cursive;background:repeating-linear-gradient(transparent 0 33px, #b9c6de 33px 34px) local;transition:background-color .3s}
@@ -273,18 +277,17 @@ main{overflow:hidden}
   .flow{grid-template-columns:1fr}
   .table{grid-template-columns:repeat(10,1fr)}
   .pc{aspect-ratio:auto}
-  .pc-stage{perspective:none}
-  .pc .face{position:relative}
-  .pc .front{aspect-ratio:3/2;margin-bottom:16px}
-  .pc .face.back,.pc.flip{transform:none}
-  .front .turn{display:none}
+  .pc{display:grid}
+  .pc .face{position:relative;inset:auto;grid-area:1/1;min-width:0}
+  .front svg use:last-child{transform:scale(.74);transform-origin:50% 38%}
+  .front .greet{bottom:24%}
   .back{grid-template-columns:1fr;gap:16px}
   .back .divider{height:1px;background:repeating-linear-gradient(90deg,#c5d0e4 0 7px, transparent 7px 12px)}
   .ticket{grid-template-columns:1fr}
   .ticket .stub{border-left:0;border-top:2px dashed #c5d0e4}
 }
 @media (min-width:641px) and (max-width:900px){.pc{aspect-ratio:6/5}}
-@media (prefers-reduced-motion:reduce){.paint{clip-path:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.paint{clip-path:none;opacity:1}.pc{transition:none}}
 @media print{
   .bar,.hero,.note-sec,.night,.details-sec,.foot,.washes,.sheet,.living,.figure,.share,.studio .wrap > :not(.ticket-wrap){display:none!important}
   body::after{display:none}
@@ -473,7 +476,7 @@ main{overflow:hidden}
           </div>
           <form class="face back" id="form" novalidate>
             <div class="msg">
-              <span class="eyebrow">Casita de Té · Jan 16</span>
+              <div class="back-top"><span class="eyebrow">Casita de Té · Jan 16</span><button class="turn-back" type="button" id="turnBack">turn over ↺</button></div>
               <h3>Save me a seat</h3>
               <label class="dear" for="noteText">Dear Nicole,</label>
               <textarea class="lines" id="noteText" name="note" maxlength="400" placeholder="Tap to write me a note, a reflection, or what you're ready to set down" aria-describedby="noteHint"></textarea>
@@ -640,10 +643,15 @@ const CASITA = {
   document.getElementById('plus').onclick = () => { qty = Math.min(Math.max(1, maxQty), qty + 1); render(); };
   render();
 
-  const flip = () => pc.classList.add('flip');
-  document.getElementById('turn').onclick = flip;
-  pc.querySelector('.front').addEventListener('click', e => { if (!e.target.closest('.turn')) flip(); });
-  const io = new IntersectionObserver(en => { if (en[0].isIntersecting) { setTimeout(flip, 1400); io.disconnect(); } }, { threshold: .55 });
+  // It turns both ways. The side facing away can't be tapped or tabbed into.
+  const front = pc.querySelector('.front'), turn = document.getElementById('turn'), turnBack = document.getElementById('turnBack');
+  let turned = false; // once a guest turns it, it never turns by itself
+  const side = back => { pc.classList.toggle('flip', back); form.inert = !back; front.inert = back; };
+  const flip = () => { turned = true; side(true); };
+  side(false);
+  front.addEventListener('click', () => { flip(); turnBack.focus({ preventScroll: true }); });
+  turnBack.onclick = () => { turned = true; side(false); turn.focus({ preventScroll: true }); };
+  const io = new IntersectionObserver(en => { if (en[0].isIntersecting) { setTimeout(() => { if (!turned) side(true); }, 1400); io.disconnect(); } }, { threshold: .55 });
   io.observe(pc);
 
   // ── live from Nexus: price, seats left, on sale or not ──
