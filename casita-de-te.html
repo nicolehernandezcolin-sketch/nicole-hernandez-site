@@ -78,6 +78,8 @@ body::after{
 .paint.in{clip-path:circle(80% at var(--px,50%) var(--py,50%));opacity:1}
 .drift{transform-box:fill-box;transform-origin:center;animation:breathe 16s ease-in-out infinite alternate}
 .drift.b{animation-duration:21s;animation-delay:-7s}
+.sheet{display:none}
+@media (max-width:720px){.washes{display:none}.sheet{display:block;position:fixed;inset:0;z-index:0;pointer-events:none}.sheet svg{width:100%;height:100%;display:block}}
 @keyframes breathe{to{transform:scale(1.1) rotate(5deg)}}
 
 section{position:relative}
@@ -268,7 +270,7 @@ main{overflow:hidden}
 @media (min-width:641px) and (max-width:900px){.pc{aspect-ratio:6/5}}
 @media (prefers-reduced-motion:reduce){.paint{clip-path:none;opacity:1}}
 @media print{
-  .bar,.hero,.note-sec,.night,.details-sec,.foot,.washes,.share,.studio .wrap > :not(.ticket-wrap){display:none!important}
+  .bar,.hero,.note-sec,.night,.details-sec,.foot,.washes,.sheet,.share,.studio .wrap > :not(.ticket-wrap){display:none!important}
   body::after{display:none}
 }
 </style>
@@ -569,6 +571,16 @@ const CASITA = {
 (() => {
   let price = CASITA.PRICE, maxQty = CASITA.MAX_PER_ORDER, onSale = true, pay = null;
   const usd = n => '$' + (Number.isInteger(n) ? n : n.toFixed(2));
+
+  // ── on a phone the page washes fall outside the screen, so one painted sheet stays behind everything, like on the ticket ──
+  if (innerWidth <= 720) {
+    const pools = [['pool2', 30, 110, 190, 150], ['pool3', 390, 270, 110, 130], ['pool2', 405, 520, 130, 150], ['pool', 5, 570, 100, 150], ['pool3', 90, 800, 170, 90], ['pool', 370, 790, 170, 95]];
+    const sheet = document.createElement('div');
+    sheet.className = 'sheet'; sheet.setAttribute('aria-hidden', 'true');
+    sheet.innerHTML = '<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice"><g filter="url(#watercolor)">' +
+      pools.map(([f, x, y, rx, ry]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#${f})"/>`).join('') + '</g></svg>';
+    document.querySelector('main').prepend(sheet);
+  }
 
   // ── watercolor washes paint themselves in as you scroll ──
   const pio = new IntersectionObserver(es => es.forEach(e => {
