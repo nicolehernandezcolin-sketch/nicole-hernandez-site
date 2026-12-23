@@ -42,7 +42,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Herr+Von+Muellerhoff&family=Pinyon+Script&family=UnifrakturMaguntia&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Herr+Von+Muellerhoff&family=Pinyon+Script&family=UnifrakturMaguntia&family=Homemade+Apple&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/site.css" />
 <style>
 :root{
@@ -158,6 +158,7 @@ main{overflow:hidden}
 }
 .stamp div{width:100%;height:100%;display:grid;place-items:center;align-content:center;background:linear-gradient(160deg,var(--blue-3),var(--blue));color:var(--paper-2);text-align:center}
 .stamp b{font-family:var(--frak);font-weight:400;font-size:2rem;line-height:1}
+.stamp.layers b{font-size:1.45rem}.stamp.layers small{font-size:.5rem;letter-spacing:.06em;margin-top:4px}
 .stamp small{font-family:var(--sans);font-weight:600;font-size:.52rem;letter-spacing:.14em;text-transform:uppercase}
 
 /* ═════ the night ═════ */
@@ -192,7 +193,16 @@ main{overflow:hidden}
 .back .msg{display:flex;flex-direction:column;min-width:0}
 .back .msg h3{font-family:var(--script);font-weight:400;font-size:clamp(2rem,4.6vw,3.2rem);line-height:1;color:var(--blue);margin:4px 0 8px}
 .back .msg p{font-style:italic;font-size:clamp(.92rem,1.6vw,1.05rem);line-height:1.7;color:var(--ink-soft)}
-.back .msg .lines{flex:1;min-height:30px;margin-top:6px;background:repeating-linear-gradient(transparent 0 33px, #dce3ef 33px 34px)}
+.back .msg .dear{font-family:var(--script);font-style:normal;font-size:1.9rem;line-height:1.1;color:var(--blue)}
+.lines{flex:1;display:block;width:100%;min-height:136px;margin-top:4px;padding:0 4px;border:0;border-radius:4px;resize:none;outline:none;color:var(--ink);
+  font:400 1rem/34px 'Homemade Apple',cursive;background:repeating-linear-gradient(transparent 0 33px, #b9c6de 33px 34px) local;transition:background-color .3s}
+.lines::placeholder{color:#5f6d96;opacity:1}
+.lines:hover{background-color:rgba(143,187,236,.12)}.lines:focus{background-color:rgba(143,187,236,.2);box-shadow:0 0 0 2px var(--blue-3)}
+.note-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;font-family:var(--sans);font-size:.84rem;line-height:1.45;color:var(--ink-soft);margin-top:8px}
+.note-foot button{border:0;background:none;padding:4px 0;font:600 .88rem var(--sans);color:var(--blue);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.note-foot button[disabled]{opacity:.6;cursor:default}
+.note-said{flex-basis:100%;min-height:0}.note-said.err{color:#a03c58}
+.ticket .stub .wrote{font-family:'Homemade Apple',cursive;font-size:.92rem;line-height:1.9;white-space:pre-line;overflow-wrap:anywhere}
 .qty{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:10px}
 .qty span{font-family:var(--sans);font-weight:600;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
 .qty button{width:38px;aspect-ratio:1;border-radius:50%;border:1.5px solid var(--blue);background:none;color:var(--blue);font-size:1.2rem;cursor:pointer;line-height:1}
@@ -259,7 +269,7 @@ main{overflow:hidden}
   .hero{padding-top:150px}
   .postcard{grid-template-columns:1fr}
   .postcard .rule{height:1px;background:repeating-linear-gradient(90deg,#c5d0e4 0 7px, transparent 7px 12px)}
-  .stamp{display:none}
+  .stamp:not(.layers){display:none}
   .flow{grid-template-columns:1fr}
   .table{grid-template-columns:repeat(10,1fr)}
   .pc{aspect-ratio:auto}
@@ -401,6 +411,7 @@ main{overflow:hidden}
           <p>For three hours we pour the tea, put our phones away and listen. I'll play <em>Layers</em> stripped back to a guitar and a voice, plus a few songs that haven't found their way out yet. Between songs I'll offer a journaling prompt. Write along, paint, or simply sip and let the music do the unpacking.</p>
           <p>Nothing to perform. Nothing to fix. A night of reflection, and of connection.</p>
           <p class="sig">Nicole</p>
+          <button class="btn ghost" type="button" id="writeBack" style="margin-top:18px">Write back to me</button>
         </div>
         <div class="rule" aria-hidden="true"></div>
         <div>
@@ -465,8 +476,13 @@ main{overflow:hidden}
             <div class="msg">
               <span class="eyebrow">Casita de Té · Jan 16</span>
               <h3>Save me a seat</h3>
-              <p>Dear Nicole, pour me a cup. I'll bring an open heart and whatever layer I'm ready to set down.</p>
-              <div class="lines" aria-hidden="true"></div>
+              <label class="dear" for="noteText">Dear Nicole,</label>
+              <textarea class="lines" id="noteText" name="note" maxlength="400" placeholder="Tap to write me a note, a reflection, or what you're ready to set down" aria-describedby="noteHint"></textarea>
+              <div class="note-foot">
+                <span id="noteHint">Optional. It comes to me, and back to you on your ticket.</span>
+                <button type="button" id="noteOnly" hidden>Send just the note</button>
+                <span class="note-said" id="noteSaid" role="status"></span>
+              </div>
               <div class="qty">
                 <span>Seats</span>
                 <button type="button" id="minus" aria-label="One fewer seat">−</button>
@@ -485,7 +501,7 @@ main{overflow:hidden}
                   <text x="50" y="47" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="700" font-size="9" fill="currentColor">JAN 16</text>
                   <text x="50" y="59" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="700" font-size="9" fill="currentColor">6 PM</text>
                 </svg>
-                <div class="stamp" aria-hidden="true" style="margin-left:0"><div><b>30</b><small>one seat</small></div></div>
+                <div class="stamp layers" aria-hidden="true" style="margin-left:0"><div><b>Layers</b><small>Reimagined</small></div></div>
               </div>
               <div class="field"><label for="name">From</label><input id="name" name="name" autocomplete="name" placeholder="your name" required /></div>
               <div class="field"><label for="email">Send my ticket to</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required /></div>
@@ -521,7 +537,8 @@ main{overflow:hidden}
             <dt>For</dt><dd id="tName">a dear friend</dd>
             <dt>When</dt><dd>Sat, January 16 · 6 to 9 PM</dd>
             <dt>Where</dt><dd>Muñeca, 710 13th St #202, San Diego</dd>
-            <dt>Bring</dt><dd>Just you. Tea, paints and pages are waiting.</dd>
+            <dt>Bring</dt><dd>Just you. Tea, paints and postcards are waiting.</dd>
+            <dt class="wrote-t" hidden>Your note</dt><dd class="wrote" id="tNote" hidden></dd>
           </dl>
         </div>
         <div class="share">
@@ -652,7 +669,7 @@ const CASITA = {
   form.addEventListener('submit', e => {
     e.preventDefault();
     status.className = 'status';
-    const d = { name: form.elements.name.value.trim(), email: form.email.value.trim(), phone: form.phone.value.trim() };
+    const d = { name: form.elements.name.value.trim(), email: form.email.value.trim(), phone: form.phone.value.trim(), note: form.note.value.trim() };
     const fail = (msg, field) => { status.className = 'status err'; status.textContent = msg; if (field) form.elements[field].focus(); };
     if (!window.NexusTickets) return fail('The box office didn\'t load. Refresh the page, and pause your ad blocker if you use one.');
     const wrong = NexusTickets.check(d);
@@ -661,7 +678,7 @@ const CASITA = {
     sendBtn.disabled = true; sendBtn.textContent = 'Sealing…'; status.textContent = 'Saving your seats…';
     const panel = document.getElementById('pay');
     panel.classList.add('on');   // the payment form needs a visible box to load into
-    NexusTickets.checkout({ event: CASITA.EVENT, quantity: qty, ...d, mount: '#payment', onComplete: t => { pay = null; paid(t); refresh(); } })
+    NexusTickets.checkout({ event: CASITA.EVENT, quantity: qty, ...d, mount: '#payment', onComplete: t => { pay = null; paid({ ...t, note: d.note }); refresh(); } })
       .then(p => {
         pay = p; status.textContent = '';
         document.getElementById('buy').style.display = 'none';
@@ -670,6 +687,27 @@ const CASITA = {
       .catch(err => { panel.classList.remove('on'); fail(err.message); if (err.soldOut) refresh(); })
       .finally(() => { sendBtn.textContent = 'Seal & send ✉'; sendBtn.disabled = !onSale; });
   });
+  // ── a note to Nicole: it goes along with the ticket, or on its own ──
+  const noteEl = document.getElementById('noteText'), noteOnly = document.getElementById('noteOnly'), said = document.getElementById('noteSaid');
+  let sentNote = '';
+  noteEl.addEventListener('input', () => {
+    const n = noteEl.value.trim(), left = 400 - noteEl.value.length;
+    noteOnly.hidden = !n || n === sentNote; said.className = 'note-said'; said.textContent = left <= 60 ? `${left} characters left` : '';
+  });
+  noteOnly.onclick = async () => {
+    const n = noteEl.value.trim(), say = (t, bad) => { said.className = 'note-said' + (bad ? ' err' : ''); said.textContent = t; };
+    if (!window.NexusTickets || !NexusTickets.note) return say('That didn\'t load. Refresh the page and try again.', true);
+    noteOnly.disabled = true; noteOnly.textContent = 'Sending…'; say('');
+    const r = await NexusTickets.note({ event: CASITA.EVENT, note: n, name: form.elements.name.value.trim(), email: form.email.value.trim() });
+    noteOnly.disabled = false; noteOnly.textContent = 'Send just the note';
+    if (r.error) return say(r.error, true);
+    sentNote = n; noteOnly.hidden = true;
+    say('Your note is on its way to me. Thank you.');
+  };
+  document.getElementById('writeBack').onclick = () => {
+    flip(); pc.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    noteEl.focus({ preventScroll: true });
+  };
   document.getElementById('payBack').onclick = () => {
     if (pay) pay.close();   // frees the seats for someone else
     pay = null;
@@ -685,6 +723,10 @@ const CASITA = {
     document.getElementById('tName').textContent = t.name || 'a dear friend';
     document.getElementById('tSeats').textContent = t.quantity;
     document.getElementById('liveTicket').href = t.url;
+    showNote(t.note);
+  }
+  function showNote(n) {
+    const dd = document.getElementById('tNote'); dd.textContent = n || ''; dd.hidden = !n; document.querySelector('.wrote-t').hidden = !n;
   }
   function paid(t) {
     try { localStorage.setItem(KEY, JSON.stringify(t)); } catch (e) {}
