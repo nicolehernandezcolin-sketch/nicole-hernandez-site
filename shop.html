@@ -188,7 +188,7 @@
   <small>© 2026 Nicole Hernandez · Destined Echo LLC · San Diego</small>
 </footer>
 
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=2"></script>
 <script>
 (() => {
   const form = document.getElementById('notify');
@@ -196,14 +196,9 @@
   form.addEventListener('submit', async e => {
     e.preventDefault();
     if (!form.email.value || !form.email.checkValidity()) { status.textContent = 'Please add a valid email.'; return; }
-    if ((window.NH_FORM_KEY || '').startsWith('PASTE')) { status.textContent = 'Almost ready. Check back very soon!'; return; }
     status.textContent = 'Saving…';
     try {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ access_key: window.NH_FORM_KEY, subject: 'Shop waitlist: new sign-up', from_name: 'nicolehernandez.co shop', ...Object.fromEntries(new FormData(form)) })
-      });
-      if (!(await res.json()).success) throw 0;
+      await NH_SEND('shop', Object.fromEntries(new FormData(form)));
       form.innerHTML = '<p class="script" style="font-size:2rem">You\'re on the list ✦</p>';
       status.textContent = '';
     } catch (err) { status.textContent = 'That didn\'t go through. Please try again.'; }

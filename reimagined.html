@@ -449,7 +449,7 @@
   <p style="text-align:right;font-family:var(--script);font-size:2rem;color:var(--cobalt)">con amor, Nicole</p>
 </template>
 
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=2"></script>
 <script>
 (() => {
   const RELEASE = new Date('2027-02-01T00:00:00-08:00');   // February 2027
@@ -561,18 +561,11 @@
         const already = store.get('subscribed', '');
         store.set('writer', w);
         if (already === w.email + '|' + w.phone + '|' + w.optin) return;     // don't send the same person twice
-        if ((window.NH_FORM_KEY || '').startsWith('PASTE')) return;
-        fetch('https://api.web3forms.com/submit', {
-          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            access_key: window.NH_FORM_KEY,
-            subject: 'Isla Reimagined: new subscriber',
-            from_name: 'Isla Reimagined',
-            name: w.name, email: w.email, phone: w.phone,
-            consent_to_updates: w.optin ? 'Yes, email and text updates' : 'No',
-            layer_chosen: l.layer, how: how
-          })
-        }).then(r => r.json()).then(o => { if (o.success) store.set('subscribed', w.email + '|' + w.phone + '|' + w.optin); }).catch(() => {});
+        NH_SEND('letter', {
+          name: w.name, email: w.email, phone: w.phone,
+          consent_to_updates: w.optin ? 'Yes, email and text updates' : 'No',
+          layer_chosen: l.layer, how
+        }).then(() => store.set('subscribed', w.email + '|' + w.phone + '|' + w.optin)).catch(() => {});
       }
       document.getElementById('sendSea').addEventListener('click', e => {
         const l = letter();
@@ -598,15 +591,9 @@
       form.addEventListener('submit', async e => {
         e.preventDefault();
         if (!form.email.checkValidity() || !form.email.value) { status.textContent = 'Please add a valid email.'; return; }
-        if ((window.NH_FORM_KEY || '').startsWith('PASTE')) { status.textContent = 'Sign-ups open very soon. Check back!'; return; }
         status.textContent = 'Saving your seat…';
         try {
-          const res = await fetch('https://api.web3forms.com/submit', {
-            method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ access_key: window.NH_FORM_KEY, subject: 'Isla Reimagined: new sign-up', from_name: 'Isla Reimagined', ...Object.fromEntries(new FormData(form)) })
-          });
-          const out = await res.json();
-          if (!out.success) throw 0;
+          await NH_SEND('tea', Object.fromEntries(new FormData(form)));
           form.innerHTML = '<p style="grid-column:1/-1;font-family:var(--script);font-size:2rem;color:var(--cobalt)">Your seat is saved. See you at the table.</p>';
           status.textContent = '';
         } catch (err) { status.textContent = 'That didn\'t go through. Please try again.'; }

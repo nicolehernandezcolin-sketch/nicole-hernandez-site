@@ -197,16 +197,9 @@
   <small>© 2026 Nicole Hernandez · Destined Echo LLC · San Diego</small>
 </footer>
 
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=2"></script>
 <script>
 (() => {
-  // ── Where inquiries go ──────────────────────────────────────────
-  // Paste the Web3Forms access key made with Destined Echo's email
-  // (get one free at https://web3forms.com). Submissions are emailed
-  // to that address; the address itself never appears on the site.
-  const WEB3FORMS_KEY = window.NH_FORM_KEY;   // set once in assets/site.js
-  // ────────────────────────────────────────────────────────────────
-
   const form = document.getElementById('form');
   const letter = document.getElementById('letter');
   const status = document.getElementById('status');
@@ -227,28 +220,12 @@
       bad.focus();
       return;
     }
-    if (WEB3FORMS_KEY.startsWith('PASTE')) {
-      status.textContent = 'The inquiry form is almost ready. Please check back soon.';
-      return;
-    }
     const data = Object.fromEntries(new FormData(form));
-    const payload = {
-      access_key: WEB3FORMS_KEY,
-      subject: `${data.inquiry_type} inquiry for Nicole Hernandez — ${data.name}`,
-      from_name: 'nicolehernandez.co',
-      replyto: data.email,
-      ...data
-    };
+    if (data.inquiry_type !== 'Booking') delete data.event_date;
     send.disabled = true;
     send.firstChild.textContent = 'Sending ';
     try {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      const out = await res.json();
-      if (!out.success) throw new Error(out.message);
+      await NH_SEND('contact', data);
       letter.classList.add('sent');
       form.reset();
       dateField.classList.add('on');

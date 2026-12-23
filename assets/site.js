@@ -1,9 +1,16 @@
 // Nicole Hernandez — shared behaviour: warm cursor light, blue page
 // transitions, scroll reveals, and a lightbox for videos + photos.
 
-// Web3Forms access key made with Destined Echo's email (https://web3forms.com).
-// Used by the inquiry form and the Reimagined island sign-up.
-window.NH_FORM_KEY = 'PASTE-DESTINED-ECHO-ACCESS-KEY-HERE';
+// Every form here is emailed by the Nexus server (nexus-app, supabase/functions/site-message), which
+// also decides who receives it, so no address appears on the site. Throws if it couldn't be sent.
+window.NH_SEND = async (form, { botcheck, ...fields }) => {
+  const res = await fetch('https://valeivzqquetjjhspgjk.supabase.co/functions/v1/site-message', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ site: 'nicolehernandez.co', form, fields, company: botcheck || '' })
+  });
+  const out = await res.json().catch(() => ({}));
+  if (!out.ok) throw new Error(out.error || 'Not sent');
+};
 
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
