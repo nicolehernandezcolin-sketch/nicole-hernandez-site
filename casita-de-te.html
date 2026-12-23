@@ -421,7 +421,7 @@ main{overflow:hidden}
           <p class="eyebrow" style="margin-top:6px">What's waiting at your seat</p>
           <ul class="ways">
             <li><svg class="dot" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="url(#pool)" filter="url(#watercolor)"/></svg><div><b>An acoustic set</b><span><em>Layers</em>, reimagined, and a few new songs.</span></div></li>
-            <li><svg class="dot" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="url(#pool3)" filter="url(#watercolor)"/></svg><div><b>Postcards</b><span>Gentle journaling prompts between songs, and a postcard to write to yourself or someone you love.</span></div></li>
+            <li><svg class="dot" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="url(#pool3)" filter="url(#watercolor)"/></svg><div><b>Guided journaling</b><span>Gentle prompts between songs, and a postcard to write to yourself or someone you love.</span></div></li>
             <li><svg class="dot" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="url(#pool2)" filter="url(#watercolor)"/></svg><div><b>Watercolor</b><span>Blue paints and paper. No lesson, just let your brush move with the music.</span></div></li>
             <li><svg class="dot" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="url(#pool)" filter="url(#watercolor)"/></svg><div><b>Loose-leaf tea</b><span>Poured at the table, all evening.</span></div></li>
           </ul>
@@ -468,7 +468,7 @@ main{overflow:hidden}
       </div>
 
       <div class="pc-stage" id="buy">
-        <div class="pc" id="pc">
+        <div class="pc flip" id="pc">
           <div class="face front">
             <svg aria-hidden="true"><use href="#painting"/><use href="#teacup"/></svg>
             <button class="turn" type="button" id="turn">turn over ↺</button>
@@ -561,7 +561,7 @@ main{overflow:hidden}
       </div>
       <div class="details">
         <div class="rv"><h3>When &amp; where</h3><p>Saturday, January 16, 6 to 9 PM.<br />Muñeca, 710 13th St #202, San Diego.</p></div>
-        <div class="rv"><h3>What's included</h3><p>The acoustic set, postcards, watercolor supplies and loose-leaf tea.</p></div>
+        <div class="rv"><h3>What's included</h3><p>The acoustic set, guided journaling with postcards, watercolor supplies and loose-leaf tea.</p></div>
         <div class="rv"><h3>Tickets</h3><p>$30 per seat, fees included, through NEXUS. Only 40 seats. All sales are final. Questions? <a href="contact.html">Write to us</a>.</p></div>
       </div>
       <div class="share rv">
@@ -643,16 +643,13 @@ const CASITA = {
   document.getElementById('plus').onclick = () => { qty = Math.min(Math.max(1, maxQty), qty + 1); render(); };
   render();
 
-  // It turns both ways. The side facing away can't be tapped or tabbed into.
+  // It opens on the checkout side and turns both ways. The side facing away can't be tapped or tabbed into.
   const front = pc.querySelector('.front'), turn = document.getElementById('turn'), turnBack = document.getElementById('turnBack');
-  let turned = false; // once a guest turns it, it never turns by itself
   const side = back => { pc.classList.toggle('flip', back); form.inert = !back; front.inert = back; };
-  const flip = () => { turned = true; side(true); };
-  side(false);
+  const flip = () => side(true);
+  flip();
   front.addEventListener('click', () => { flip(); turnBack.focus({ preventScroll: true }); });
-  turnBack.onclick = () => { turned = true; side(false); turn.focus({ preventScroll: true }); };
-  const io = new IntersectionObserver(en => { if (en[0].isIntersecting) { setTimeout(() => { if (!turned) side(true); }, 1400); io.disconnect(); } }, { threshold: .55 });
-  io.observe(pc);
+  turnBack.onclick = () => { side(false); turn.focus({ preventScroll: true }); };
 
   // ── live from Nexus: price, seats left, on sale or not ──
   async function refresh() {
