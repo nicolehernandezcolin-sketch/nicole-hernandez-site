@@ -42,13 +42,13 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Herr+Von+Muellerhoff&family=Pinyon+Script&family=UnifrakturMaguntia&family=Homemade+Apple&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Herr+Von+Muellerhoff&family=Pinyon+Script&family=Grenze+Gotisch:wght@400&family=Homemade+Apple&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/site.css" />
 <style>
 :root{
   --paper:#f6f0e4; --paper-2:#fbf8f1; --ink:#1d2c57; --ink-soft:#4a5884;
   --blue:#1f4f9e; --blue-2:#3d7fd1; --blue-3:#8fbbec; --mauve:#a7869b; --rose:#d9b3bd;
-  --frak:'UnifrakturMaguntia', serif;
+  --frak:'Grenze Gotisch', 'Lora', serif;
   --read:'Lora', Georgia, serif;
   --sans:'DM Sans', system-ui, sans-serif;
 }
@@ -118,7 +118,7 @@ main{overflow:hidden}
 .card-front img{width:100%;height:auto;border-radius:2px}
 .invite .una{font-family:var(--read);font-style:italic;font-size:1.25rem;color:var(--ink-soft)}
 .title{
-  font-family:var(--frak);font-weight:400;line-height:.88;margin:10px 0 6px;font-size:clamp(4.2rem,11vw,8rem);
+  font-family:var(--frak);font-weight:400;line-height:.88;margin:10px 0 6px;font-size:clamp(5rem,13vw,9.4rem);
   /* blue watercolor inside the letters */
   background:
     radial-gradient(ellipse 60% 80% at 20% 30%, var(--blue-3), transparent 70%),
@@ -158,7 +158,7 @@ main{overflow:hidden}
 }
 .stamp div{width:100%;height:100%;display:grid;place-items:center;align-content:center;background:linear-gradient(160deg,var(--blue-3),var(--blue));color:var(--paper-2);text-align:center}
 .stamp b{font-family:var(--frak);font-weight:400;font-size:2rem;line-height:1}
-.stamp.layers b{font-size:1.45rem}.stamp.layers small{font-size:.5rem;letter-spacing:.06em;margin-top:4px}
+.stamp.layers b{font-size:1.75rem}.stamp.layers small{font-size:.5rem;letter-spacing:.06em;margin-top:4px}
 .stamp small{font-family:var(--sans);font-weight:600;font-size:.52rem;letter-spacing:.14em;text-transform:uppercase}
 
 /* ═════ the night ═════ */
@@ -183,9 +183,10 @@ main{overflow:hidden}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:6px;overflow:hidden;background:var(--paper-2);box-shadow:0 2px 0 #e7dfcf, 0 34px 70px rgba(29,44,87,.22)}
 .face.back{transform:rotateY(180deg)}
 .front svg{position:absolute;inset:0;width:100%;height:100%}
+.front svg use:last-child{transform:translateY(-10%)}
 .front .greet{position:absolute;left:0;right:0;bottom:9%;text-align:center;color:var(--paper-2);text-shadow:0 2px 14px rgba(14,40,90,.45)}
 .front .greet small{display:block;font-family:var(--sans);font-weight:600;font-size:clamp(.6rem,1.4vw,.8rem);letter-spacing:.24em;text-transform:uppercase}
-.front .greet b{display:block;font-family:var(--frak);font-weight:400;font-size:clamp(2.6rem,9vw,6rem);line-height:.95}
+.front .greet b{display:block;font-family:var(--frak);font-weight:400;font-size:clamp(3.2rem,11vw,7rem);line-height:.95}
 .front .turn{position:absolute;top:5%;right:4%;font-family:var(--sans);font-weight:600;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--paper-2);background:rgba(14,40,90,.3);padding:8px 14px;border-radius:999px;border:0;cursor:pointer}
 
 .back{display:grid;grid-template-columns:1.15fr 1px 1fr;gap:clamp(14px,2.4vw,30px);padding:clamp(18px,3.4vw,38px)}
