@@ -258,7 +258,8 @@ body{overflow:hidden}
   // ── the Casita postcard: lands once the page has settled, once a visit, until the night itself ──
   const casita = document.getElementById('casita');
   const seen = v => { try { return v ? sessionStorage.setItem('casita_pop', v) : sessionStorage.getItem('casita_pop'); } catch { return null; } };
-  if (casita.showModal && Date.now() < Date.parse('2027-01-16T21:00:00-08:00') && !seen()) {
+  const inBook = window.self !== window.top;   // the site is being shown inside the portfolio's book: no postcard there
+  if (!inBook && casita.showModal && Date.now() < Date.parse('2027-01-16T21:00:00-08:00') && !seen()) {
     setTimeout(() => { casita.showModal(); seen('shown'); }, 2000);
   }
   document.getElementById('casitaClose').onclick = () => casita.close();
