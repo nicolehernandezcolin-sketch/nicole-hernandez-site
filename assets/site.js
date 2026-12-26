@@ -1,10 +1,10 @@
 // Nicole Hernandez — shared behaviour: warm cursor light, blue page
 // transitions, scroll reveals, and a lightbox for videos + photos.
 
-// Every form here is emailed by the Nexus server (nexus-app, supabase/functions/site-message), which
-// also decides who receives it, so no address appears on the site. Throws if it couldn't be sent.
+// Every form here is emailed by this site's own Supabase project (supabase/functions/site-forms), which
+// decides who receives it. Tickets are separate: they run on Nexus. Throws if it couldn't be sent.
 window.NH_SEND = async (form, { botcheck, ...fields }) => {
-  const res = await fetch('https://valeivzqquetjjhspgjk.supabase.co/functions/v1/site-message', {
+  const res = await fetch('https://urzzppzbcpusosxzmgsw.supabase.co/functions/v1/site-forms', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ site: 'nicolehernandez.co', form, fields, company: botcheck || '' })
   });
