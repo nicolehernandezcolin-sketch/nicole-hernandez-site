@@ -21,6 +21,6 @@ python3 -m http.server 8433
 Shared styles and behaviour live in `assets/site.css` and `assets/site.js`.
 
 ## Inquiry form
-`contact.html` sends through [Web3Forms](https://web3forms.com). Paste the access key
-created with Destined Echo's email into `WEB3FORMS_KEY` near the bottom of the file.
+The contact, shop and Isla Reimagined forms send through `NH_SEND` in `assets/site.js` to the Nexus
+server (`site-message` in the nexus-app repo). That function decides who receives each form.
 

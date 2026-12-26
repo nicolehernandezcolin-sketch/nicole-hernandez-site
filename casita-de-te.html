@@ -42,13 +42,13 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Herr+Von+Muellerhoff&family=Pinyon+Script&family=UnifrakturMaguntia&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Herr+Von+Muellerhoff&family=Pinyon+Script&family=Fondamento&family=Homemade+Apple&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/site.css" />
 <style>
 :root{
   --paper:#f6f0e4; --paper-2:#fbf8f1; --ink:#1d2c57; --ink-soft:#4a5884;
   --blue:#1f4f9e; --blue-2:#3d7fd1; --blue-3:#8fbbec; --mauve:#a7869b; --rose:#d9b3bd;
-  --frak:'UnifrakturMaguntia', serif;
+  --frak:'Fondamento', 'Lora', serif;
   --read:'Lora', Georgia, serif;
   --sans:'DM Sans', system-ui, sans-serif;
 }
@@ -78,7 +78,15 @@ body::after{
 .paint.in{clip-path:circle(80% at var(--px,50%) var(--py,50%));opacity:1}
 .drift{transform-box:fill-box;transform-origin:center;animation:breathe 16s ease-in-out infinite alternate}
 .drift.b{animation-duration:21s;animation-delay:-7s}
+.sheet{display:none}
+@media (max-width:720px){.washes{display:none}.sheet{display:block;position:fixed;inset:0;z-index:0;pointer-events:none}.sheet svg{width:100%;height:100%;display:block}}
 @keyframes breathe{to{transform:scale(1.1) rotate(5deg)}}
+/* living watercolor (assets/casita-paint.js); the still washes above are only for browsers that can't run it */
+.living{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.paints .washes,.paints .sheet{display:none}
+.figure{position:relative;z-index:1;mix-blend-mode:multiply;height:min(86svh,760px);margin:-20px 0 -40px}
+.figure canvas{width:100%;height:100%;display:block}
+@media (max-width:720px){.figure{height:min(76svh,118vw)}}
 
 section{position:relative}
 main{overflow:hidden}
@@ -108,7 +116,6 @@ main{overflow:hidden}
 }
 @keyframes settle{from{transform:rotate(-10deg) translateY(40px);opacity:0}}
 .card-front img{width:100%;height:auto;border-radius:2px}
-.card-front .stamp-mini{position:absolute;top:-18px;right:-14px;width:78px;transform:rotate(8deg)}
 .invite .una{font-family:var(--read);font-style:italic;font-size:1.25rem;color:var(--ink-soft)}
 .title{
   font-family:var(--frak);font-weight:400;line-height:.88;margin:10px 0 6px;font-size:clamp(4.2rem,11vw,8rem);
@@ -126,7 +133,7 @@ main{overflow:hidden}
 .facts dt{font-family:var(--sans);font-weight:600;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
 .facts dd{font-size:1.05rem;line-height:1.45;margin-bottom:8px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.seats-mini{font-family:var(--sans);font-size:.8rem;letter-spacing:.08em;color:var(--ink-soft);margin-top:14px}
+.seats-mini{font-family:var(--sans);font-size:.8rem;letter-spacing:.08em;color:var(--ink);margin-top:14px}
 
 /* ═════ the note: back of a postcard ═════ */
 .note-sec{padding:clamp(70px,10vw,120px) 0}
@@ -151,6 +158,7 @@ main{overflow:hidden}
 }
 .stamp div{width:100%;height:100%;display:grid;place-items:center;align-content:center;background:linear-gradient(160deg,var(--blue-3),var(--blue));color:var(--paper-2);text-align:center}
 .stamp b{font-family:var(--frak);font-weight:400;font-size:2rem;line-height:1}
+.stamp.layers b{font-size:1.45rem}.stamp.layers small{font-size:.5rem;letter-spacing:.06em;margin-top:4px}
 .stamp small{font-family:var(--sans);font-weight:600;font-size:.52rem;letter-spacing:.14em;text-transform:uppercase}
 
 /* ═════ the night ═════ */
@@ -175,24 +183,37 @@ main{overflow:hidden}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:6px;overflow:hidden;background:var(--paper-2);box-shadow:0 2px 0 #e7dfcf, 0 34px 70px rgba(29,44,87,.22)}
 .face.back{transform:rotateY(180deg)}
 .front svg{position:absolute;inset:0;width:100%;height:100%}
+.front svg use:last-child{transform:translateY(-10%)}
 .front .greet{position:absolute;left:0;right:0;bottom:9%;text-align:center;color:var(--paper-2);text-shadow:0 2px 14px rgba(14,40,90,.45)}
 .front .greet small{display:block;font-family:var(--sans);font-weight:600;font-size:clamp(.6rem,1.4vw,.8rem);letter-spacing:.24em;text-transform:uppercase}
 .front .greet b{display:block;font-family:var(--frak);font-weight:400;font-size:clamp(2.6rem,9vw,6rem);line-height:.95}
 .front .turn{position:absolute;top:5%;right:4%;font-family:var(--sans);font-weight:600;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--paper-2);background:rgba(14,40,90,.3);padding:8px 14px;border-radius:999px;border:0;cursor:pointer}
 
-.back{display:grid;grid-template-columns:1.15fr 1px 1fr;gap:clamp(14px,2.4vw,30px);padding:clamp(18px,3.4vw,38px)}
-.back .divider{background:repeating-linear-gradient(#c5d0e4 0 7px, transparent 7px 12px)}
-.back .msg{display:flex;flex-direction:column;min-width:0}
-.back .msg h3{font-family:var(--script);font-weight:400;font-size:clamp(2rem,4.6vw,3.2rem);line-height:1;color:var(--blue);margin:4px 0 8px}
-.back .msg p{font-style:italic;font-size:clamp(.92rem,1.6vw,1.05rem);line-height:1.7;color:var(--ink-soft)}
-.back .msg .lines{flex:1;min-height:30px;margin-top:6px;background:repeating-linear-gradient(transparent 0 33px, #dce3ef 33px 34px)}
-.qty{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:10px}
+.back{display:grid;grid-template:'head rule post' auto 'who rule post' auto 'who rule msg' 1fr 'settle rule msg' auto / 1fr 1px 1.1fr;gap:0 clamp(14px,2.4vw,30px);padding:clamp(18px,3.4vw,38px)}
+.back .head{grid-area:head;min-width:0}.back .who{grid-area:who;min-width:0}.back .post{grid-area:post}.back .settle{grid-area:settle}
+.back .divider{grid-area:rule;background:repeating-linear-gradient(#c5d0e4 0 7px, transparent 7px 12px)}
+.back .msg{grid-area:msg;display:flex;flex-direction:column;min-width:0}
+.back h3{font-family:var(--script);font-weight:400;font-size:clamp(2rem,4.6vw,3.2rem);line-height:1;color:var(--blue);margin:4px 0 8px}
+.back-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px}
+.turn-back{border:0;border-radius:999px;padding:9px 14px;font:600 .72rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);background:rgba(143,187,236,.28);cursor:pointer}
+.turn-back:hover{background:rgba(143,187,236,.5)}
+.front{cursor:pointer}#teacup{overflow:visible}
+.back .msg .dear{font-family:var(--script);font-style:normal;font-size:1.9rem;line-height:1.1;color:var(--blue)}
+.lines{flex:1;display:block;width:100%;min-height:136px;margin-top:4px;padding:0 4px;border:0;border-radius:4px;resize:none;outline:none;color:var(--ink);
+  font:400 1rem/34px 'Homemade Apple',cursive;background:repeating-linear-gradient(transparent 0 33px, #b9c6de 33px 34px) local;transition:background-color .3s}
+.lines::placeholder{color:#5f6d96;opacity:1}
+.lines:hover{background-color:rgba(143,187,236,.12)}.lines:focus{background-color:rgba(143,187,236,.2);box-shadow:0 0 0 2px var(--blue-3)}
+.note-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;font-family:var(--sans);font-size:.84rem;line-height:1.45;color:var(--ink-soft);margin-top:8px}
+.note-foot button{border:0;background:none;padding:4px 0;font:600 .88rem var(--sans);color:var(--blue);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.note-foot button[disabled]{opacity:.6;cursor:default}
+.note-said{flex-basis:100%;min-height:0}.note-said.err{color:#a03c58}
+.ticket .stub .wrote{font-family:'Homemade Apple',cursive;font-size:.92rem;line-height:1.9;white-space:pre-line;overflow-wrap:anywhere}
+.qty{display:flex;align-items:center;gap:12px;margin-top:18px}
 .qty span{font-family:var(--sans);font-weight:600;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
 .qty button{width:38px;aspect-ratio:1;border-radius:50%;border:1.5px solid var(--blue);background:none;color:var(--blue);font-size:1.2rem;cursor:pointer;line-height:1}
 .qty button:hover{background:var(--blue);color:var(--paper-2)}
-.qty output{font-family:var(--frak);font-size:2.4rem;color:var(--blue);min-width:1.2em;text-align:center}
-.back .addr{display:flex;flex-direction:column;min-width:0}
-.stamp-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:auto}
+.qty output{font-family:var(--read);font-weight:500;font-size:1.8rem;line-height:1;color:var(--blue);min-width:1.2em;text-align:center}
+.stamp-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
 .postmark{width:clamp(70px,11vw,104px);aspect-ratio:1;color:var(--ink-soft);opacity:.7;transform:rotate(-12deg)}
 .field{margin-top:clamp(8px,1.4vw,14px)}
 .field label{display:block;font-family:var(--sans);font-weight:600;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
@@ -204,6 +225,14 @@ main{overflow:hidden}
 .send{margin-top:14px;width:100%}
 .status{font-size:1rem;text-align:center;margin-top:18px;color:var(--ink-soft);min-height:1.6em}
 .status.err{color:#a03c58}
+.fine{font-size:.86rem;line-height:1.5;color:var(--ink-soft);margin-top:10px}
+.fine a{color:var(--blue)}
+/* payment, on this page: Nexus's embedded form (nexusglobal.info/embed.js) */
+.pay{display:none;max-width:900px;margin:34px auto 0;padding:clamp(14px,3vw,28px);background:var(--paper-2);border-radius:6px;box-shadow:0 34px 70px rgba(29,44,87,.22)}
+.pay.on{display:block}
+.pay .back-link{border:0;background:none;padding:6px 0 14px;font-family:var(--sans);font-weight:600;font-size:.9rem;color:var(--blue);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#payment{min-height:420px}
+.pay,.ticket-wrap{scroll-margin-top:130px}
 
 /* ticket keepsake */
 .ticket-wrap{display:none}
@@ -244,23 +273,24 @@ main{overflow:hidden}
   .hero{padding-top:150px}
   .postcard{grid-template-columns:1fr}
   .postcard .rule{height:1px;background:repeating-linear-gradient(90deg,#c5d0e4 0 7px, transparent 7px 12px)}
-  .stamp{display:none}
+  .stamp:not(.layers){display:none}
   .flow{grid-template-columns:1fr}
   .table{grid-template-columns:repeat(10,1fr)}
   .pc{aspect-ratio:auto}
-  .pc-stage{perspective:none}
-  .pc .face{position:relative}
-  .pc .front{aspect-ratio:3/2;margin-bottom:16px}
-  .pc .face.back,.pc.flip{transform:none}
-  .front .turn{display:none}
-  .back{grid-template-columns:1fr;gap:16px}
-  .back .divider{height:1px;background:repeating-linear-gradient(90deg,#c5d0e4 0 7px, transparent 7px 12px)}
+  .pc{display:grid}
+  .pc .face{position:relative;inset:auto;grid-area:1/1;min-width:0}
+  .front svg use:last-child{transform:scale(.74);transform-origin:50% 38%}
+  .front .greet{bottom:24%}
+  .back{grid-template:'head' 'who' 'rule' 'post' 'msg' 'settle' / 1fr}
+  .back .divider{height:1px;margin:20px 0 16px;background:repeating-linear-gradient(90deg,#c5d0e4 0 7px, transparent 7px 12px)}
   .ticket{grid-template-columns:1fr}
   .ticket .stub{border-left:0;border-top:2px dashed #c5d0e4}
 }
-@media (prefers-reduced-motion:reduce){.paint{clip-path:none;opacity:1}}
+@media (min-width:641px) and (max-width:1000px){.pc{aspect-ratio:6/5}}
+@media (min-width:641px) and (max-width:780px){.pc{aspect-ratio:1/1}}
+@media (prefers-reduced-motion:reduce){.paint{clip-path:none;opacity:1}.pc{transition:none}}
 @media print{
-  .bar,.hero,.note-sec,.night,.details-sec,.foot,.washes,.share,.studio .wrap > :not(.ticket-wrap){display:none!important}
+  .bar,.hero,.note-sec,.night,.details-sec,.foot,.washes,.sheet,.living,.figure,.share,.studio .wrap > :not(.ticket-wrap){display:none!important}
   body::after{display:none}
 }
 </style>
@@ -346,7 +376,6 @@ main{overflow:hidden}
     <div class="wrap">
       <figure class="card-front">
         <img src="images/casita-de-te-flyer.jpg" alt="Casita de Té flyer: una invitación, a Layers Reimagined pop-up. Acoustic set by Nicole Hernandez, guided journaling and watercolor, loose-leaf tea. Muñeca, 710 13th St #202, San Diego. Saturday, January 16, 6 to 9 PM." width="1080" height="1350" />
-        <svg class="stamp-mini" viewBox="0 0 80 100" aria-hidden="true"><defs><pattern id="perf" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#fbf8f1"/><circle cx="0" cy="0" r="3.2" fill="#f6f0e4"/></pattern></defs><rect width="80" height="100" fill="#fbf8f1"/><rect x="6" y="6" width="68" height="88" fill="#3d7fd1"/><text x="40" y="52" text-anchor="middle" font-family="UnifrakturMaguntia, serif" font-size="30" fill="#fbf8f1">30</text><text x="40" y="72" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="700" font-size="8" letter-spacing="1.5" fill="#fbf8f1">SAN DIEGO</text></svg>
       </figure>
 
       <div class="invite">
@@ -367,6 +396,9 @@ main{overflow:hidden}
     </div>
   </section>
 
+  <!-- ═════ the figure: paint gathering into someone sitting still, listening ═════ -->
+  <div class="figure" data-figure="A watercolor of a woman with long curls, seated and curled around her knees, the blue paint slowly spreading around her"></div>
+
   <!-- ═════ the note ═════ -->
   <section class="note-sec" id="note">
     <div class="washes" aria-hidden="true">
@@ -378,11 +410,12 @@ main{overflow:hidden}
     <div class="wrap">
       <article class="postcard rv">
         <div>
-          <p class="dear">Querida,</p>
-          <p><em>Layers</em> was me learning to set down what I'd been carrying. Casita de Té is that same feeling, slowed all the way down and shared around one table.</p>
-          <p>For three hours we pour the tea, put our phones away and listen. I'll play <em>Layers</em> stripped back to a guitar and a voice, plus a few songs that haven't found their way out yet. Between songs I'll offer a journaling prompt. Write along, paint, or simply sip and let the music do the unpacking.</p>
-          <p>Nothing to perform. Nothing to fix. A night of reflection, and of connection.</p>
+          <p><em>Layers</em> is about unpacking the complexities of the human experience and making this record felt like a culmination of all of my biggest fears, hopes and desires. So much of what <em>Layers</em> has been is evolving as I continue to understand why I feel drawn to create, what keeps me coming back, and the challenges of living with whimsy in a world that oftentimes seems to drown it out.</p>
+          <p>Casita de Té is a time for reflection and slowing down in ways that are intentional and foster conversations that connect. I believe in starting with oneself to be the change we want to see in the world and so much of that comes from unpacking our Layers.</p>
+          <p>Casita de Té is also a place to explore the new sonic landscape I'm reimagining <em>Layers</em> with. The new project will have more of a cumbia, salsa, timba and reggaeton feel, and this acoustic set will be more bolero influenced.</p>
+          <p>So come out, and let's unpack them together.</p>
           <p class="sig">Nicole</p>
+          <button class="btn ghost" type="button" id="writeBack" style="margin-top:18px">Write back to me</button>
         </div>
         <div class="rule" aria-hidden="true"></div>
         <div>
@@ -390,9 +423,9 @@ main{overflow:hidden}
           <p class="eyebrow" style="margin-top:6px">What's waiting at your seat</p>
           <ul class="ways">
             <li><svg class="dot" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="url(#pool)" filter="url(#watercolor)"/></svg><div><b>An acoustic set</b><span><em>Layers</em>, reimagined, and a few new songs.</span></div></li>
-            <li><svg class="dot" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="url(#pool3)" filter="url(#watercolor)"/></svg><div><b>Guided journaling</b><span>Gentle prompts between songs, and a letter to yourself.</span></div></li>
+            <li><svg class="dot" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="url(#pool3)" filter="url(#watercolor)"/></svg><div><b>Guided journaling</b><span>Gentle prompts between songs, and a postcard to write to yourself or someone you love.</span></div></li>
             <li><svg class="dot" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="url(#pool2)" filter="url(#watercolor)"/></svg><div><b>Watercolor</b><span>Blue paints and paper. No lesson, just let your brush move with the music.</span></div></li>
-            <li><svg class="dot" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="url(#pool)" filter="url(#watercolor)"/></svg><div><b>Loose-leaf tea</b><span>Poured at the table, with light bites and fruit.</span></div></li>
+            <li><svg class="dot" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="url(#pool)" filter="url(#watercolor)"/></svg><div><b>Loose-leaf tea</b><span>Poured at the table, all evening.</span></div></li>
           </ul>
         </div>
       </article>
@@ -416,8 +449,8 @@ main{overflow:hidden}
         <li class="rv"><time>6:00 PM</time><h3>Arrive &amp; settle in</h3><p>Find your seat and your paints. Your first cup of tea is poured for you.</p></li>
         <li class="rv"><time>6:30 PM</time><h3>Setting the intention</h3><p>A welcome, a breath together, and the story of <em>Layers</em>.</p></li>
         <li class="rv"><time>6:45 PM</time><h3>The first set</h3><p>Acoustic songs with journaling prompts in between.</p></li>
-        <li class="rv"><time>7:25 PM</time><h3>A second steep</h3><p>Fresh tea, a bite to eat, and time to paint and talk.</p></li>
-        <li class="rv"><time>7:45 PM</time><h3>The second set</h3><p>New songs and a letter to yourself.</p></li>
+        <li class="rv"><time>7:25 PM</time><h3>A second steep</h3><p>Fresh tea, and time to paint and talk.</p></li>
+        <li class="rv"><time>7:45 PM</time><h3>The second set</h3><p>New songs and a postcard to yourself.</p></li>
         <li class="rv"><time>8:30 PM</time><h3>Closing the casita</h3><p>One last song and an optional share.</p></li>
       </ol>
     </div>
@@ -437,24 +470,27 @@ main{overflow:hidden}
       <div class="center" id="buyHead">
         <p class="eyebrow">Tickets · $30 · only 40 seats</p>
         <h2 class="h2" id="seatTitle">Write us a postcard</h2>
-        <p class="lead">Fill in the back, choose your seats, and we'll send you on to NEXUS to finish. Your ticket comes back to you as a postcard.</p>
+        <p class="lead">Fill in the back, choose your seats and pay right here. Your ticket comes back to you as a postcard.</p>
         <div class="table" id="table" aria-hidden="true"></div>
         <p class="count" id="count">40 of 40 seats open</p>
       </div>
 
       <div class="pc-stage" id="buy">
-        <div class="pc" id="pc">
+        <div class="pc flip" id="pc">
           <div class="face front">
             <svg aria-hidden="true"><use href="#painting"/><use href="#teacup"/></svg>
             <button class="turn" type="button" id="turn">turn over ↺</button>
             <div class="greet"><small>greetings from</small><b>Casita de Té</b><small>Muñeca · San Diego · Jan 16</small></div>
           </div>
           <form class="face back" id="form" novalidate>
-            <div class="msg">
-              <span class="eyebrow">Casita de Té · Jan 16</span>
+            <div class="head">
+              <div class="back-top"><span class="eyebrow">Casita de Té · Jan 16</span><button class="turn-back" type="button" id="turnBack">turn over ↺</button></div>
               <h3>Save me a seat</h3>
-              <p>Dear Nicole, pour me a cup. I'll bring an open heart and whatever layer I'm ready to set down.</p>
-              <div class="lines" aria-hidden="true"></div>
+            </div>
+            <div class="who">
+              <div class="field"><label for="name">From</label><input id="name" name="name" autocomplete="name" placeholder="your name" required /></div>
+              <div class="field"><label for="email">Send my ticket to</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required /></div>
+              <div class="field"><label for="phone">Mobile</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="619 555 0123" required /></div>
               <div class="qty">
                 <span>Seats</span>
                 <button type="button" id="minus" aria-label="One fewer seat">−</button>
@@ -463,7 +499,7 @@ main{overflow:hidden}
               </div>
             </div>
             <div class="divider" aria-hidden="true"></div>
-            <div class="addr">
+            <div class="post">
               <div class="stamp-row">
                 <svg class="postmark" viewBox="0 0 100 100" aria-hidden="true">
                   <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="2"/>
@@ -473,24 +509,38 @@ main{overflow:hidden}
                   <text x="50" y="47" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="700" font-size="9" fill="currentColor">JAN 16</text>
                   <text x="50" y="59" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="700" font-size="9" fill="currentColor">6 PM</text>
                 </svg>
-                <div class="stamp" aria-hidden="true" style="margin-left:0"><div><b>30</b><small>one seat</small></div></div>
+                <div class="stamp layers" aria-hidden="true" style="margin-left:0"><div><b>Layers</b><small>Reimagined</small></div></div>
               </div>
-              <div class="field"><label for="name">From</label><input id="name" name="name" autocomplete="name" placeholder="your name" required /></div>
-              <div class="field"><label for="email">Send my ticket to</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required /></div>
+            </div>
+            <div class="msg">
+              <label class="dear" for="noteText">Dear Nicole,</label>
+              <textarea class="lines" id="noteText" name="note" maxlength="400" placeholder="Tap to write me a note, a reflection, or what you're ready to set down" aria-describedby="noteHint"></textarea>
+              <div class="note-foot">
+                <span id="noteHint">Optional. It comes to me, and back to you on your ticket.</span>
+                <button type="button" id="noteOnly" hidden>Send just the note</button>
+                <span class="note-said" id="noteSaid" role="status"></span>
+              </div>
+            </div>
+            <div class="settle">
               <div class="total"><span>Total</span><b id="total">$30</b></div>
               <button class="btn send" id="sendBtn" type="submit">Seal &amp; send ✉</button>
             </div>
           </form>
         </div>
         <p class="status" id="status" role="status"></p>
+        <p class="fine center">Fees are included. All sales are final. Tickets by <a href="https://nexusglobal.info" target="_blank" rel="noopener">Nexus</a>: <a href="https://nexusglobal.info/terms/" target="_blank" rel="noopener">terms</a> and <a href="https://nexusglobal.info/privacy/" target="_blank" rel="noopener">privacy</a>.</p>
+      </div>
+      <div class="pay" id="pay" aria-label="Payment">
+        <button class="back-link" type="button" id="payBack">Back to the postcard</button>
+        <div id="payment"></div>
       </div>
 
-      <!-- the ticket keepsake, shown when NEXUS sends people back here -->
+      <!-- the ticket keepsake, shown after payment and on later visits from the same phone -->
       <div class="ticket-wrap" id="ticketWrap">
         <div class="center">
           <p class="eyebrow">You're on the list</p>
           <h2 class="h2">See you at the casita</h2>
-          <p class="lead">Here's your postcard. Your NEXUS confirmation is in your inbox, and that's what we'll check at the door.</p>
+          <p class="lead">Here's your postcard to keep. Your live ticket is the QR code we scan at the door; it's in your email too.</p>
         </div>
         <div class="ticket" id="ticket">
           <div class="art">
@@ -503,11 +553,13 @@ main{overflow:hidden}
             <dt>For</dt><dd id="tName">a dear friend</dd>
             <dt>When</dt><dd>Sat, January 16 · 6 to 9 PM</dd>
             <dt>Where</dt><dd>Muñeca, 710 13th St #202, San Diego</dd>
-            <dt>Bring</dt><dd>Just you. Tea, paints and pages are waiting.</dd>
+            <dt>Bring</dt><dd>Just you. Tea, paints and postcards are waiting.</dd>
+            <dt class="wrote-t" hidden>Your note</dt><dd class="wrote" id="tNote" hidden></dd>
           </dl>
         </div>
         <div class="share">
-          <button class="btn" type="button" id="printTicket">Save as PDF</button>
+          <a class="btn" id="liveTicket" target="_blank" rel="noopener">Open my live ticket</a>
+          <button class="btn ghost" type="button" id="printTicket">Save the postcard</button>
           <button class="btn ghost" type="button" data-share>Invite a friend</button>
         </div>
       </div>
@@ -523,8 +575,8 @@ main{overflow:hidden}
       </div>
       <div class="details">
         <div class="rv"><h3>When &amp; where</h3><p>Saturday, January 16, 6 to 9 PM.<br />Muñeca, 710 13th St #202, San Diego.</p></div>
-        <div class="rv"><h3>What's included</h3><p>The acoustic set, journal pages, watercolor supplies, loose-leaf tea, light bites and fruit.</p></div>
-        <div class="rv"><h3>Tickets</h3><p>$30 per seat through NEXUS. Only 40 seats. Questions? <a href="contact.html">Write to us</a>.</p></div>
+        <div class="rv"><h3>What's included</h3><p>The acoustic set, guided journaling with postcards, watercolor supplies and loose-leaf tea.</p></div>
+        <div class="rv"><h3>Tickets</h3><p>$30 per seat, fees included, through NEXUS. Only 40 seats. All sales are final. Questions? <a href="contact.html">Write to us</a>.</p></div>
       </div>
       <div class="share rv">
         <button class="btn" type="button" data-share>Share the invitation</button>
@@ -542,31 +594,36 @@ main{overflow:hidden}
   <small>© 2026 Nicole Hernandez · Destined Echo LLC · San Diego · tickets by NEXUS</small>
 </footer>
 
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=2"></script>
+<script src="assets/casita-paint.js"></script>
+<script src="https://nexusglobal.info/embed.js"></script>
 <script>
 /* ════════════════════════════════════════════════════════════
-   Casita de Té settings. Update these, nothing else.
-   CHECKOUT_URL: the NEXUS ticket checkout link for this event.
-     The page adds ?quantity=&name=&email= to it when someone sends
-     their postcard. Set NEXUS's "after payment" redirect to
-       https://nicolehernandez.co/casita-de-te.html?ticket=confirmed&seats={qty}&name={name}
-     and buyers land back here on their postcard ticket.
-   SEATS_SOLD: update as seats sell (the table fills its cups).
+   Tickets run on Nexus. This page asks Nexus for the price, the seats left
+   and the payment form (https://nexusglobal.info/embed.js), so nothing here
+   needs updating as seats sell.
+   To change the price, seats or closing time: nexus-app, docs/WHITE-LABEL.md.
    ════════════════════════════════════════════════════════════ */
 const CASITA = {
-  CHECKOUT_URL: '',
+  EVENT: 'casita-de-te-2027',
   SEATS_TOTAL: 40,
-  SEATS_SOLD: 0,
-  PRICE: 30,
+  PRICE: 30,          // shown until Nexus answers with the live price
   MAX_PER_ORDER: 4
 };
 
 (() => {
-  const left = Math.max(0, CASITA.SEATS_TOTAL - CASITA.SEATS_SOLD);
-  const soldOut = left === 0;
-  const params = new URLSearchParams(location.search);
-  const confirmed = params.get('ticket') === 'confirmed';
-  const mine = confirmed ? Math.min(CASITA.MAX_PER_ORDER, Math.max(1, parseInt(params.get('seats'), 10) || 1)) : 0;
+  let price = CASITA.PRICE, maxQty = CASITA.MAX_PER_ORDER, onSale = true, pay = null;
+  const usd = n => '$' + (Number.isInteger(n) ? n : n.toFixed(2));
+
+  // ── on a phone the page washes fall outside the screen, so one painted sheet stays behind everything, like on the ticket ──
+  if (innerWidth <= 720 && !document.documentElement.classList.contains('paints')) {
+    const pools = [['pool2', 30, 110, 190, 150], ['pool3', 390, 270, 110, 130], ['pool2', 405, 520, 130, 150], ['pool', 5, 570, 100, 150], ['pool3', 90, 800, 170, 90], ['pool', 370, 790, 170, 95]];
+    const sheet = document.createElement('div');
+    sheet.className = 'sheet'; sheet.setAttribute('aria-hidden', 'true');
+    sheet.innerHTML = '<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice"><g filter="url(#watercolor)">' +
+      pools.map(([f, x, y, rx, ry]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#${f})"/>`).join('') + '</g></svg>';
+    document.querySelector('main').prepend(sheet);
+  }
 
   // ── watercolor washes paint themselves in as you scroll ──
   const pio = new IntersectionObserver(es => es.forEach(e => {
@@ -578,11 +635,14 @@ const CASITA = {
   const table = document.getElementById('table');
   for (let i = 0; i < CASITA.SEATS_TOTAL; i++) {
     const c = document.createElement('div');
-    c.className = 'cup' + (i < CASITA.SEATS_SOLD ? ' taken' : '');
+    c.className = 'cup';
     table.appendChild(c);
   }
-  document.getElementById('count').textContent = soldOut ? 'The casita is full' : `${left} of ${CASITA.SEATS_TOTAL} seats open`;
-  document.querySelector('[data-seats-text]').textContent = soldOut ? 'The casita is full' : (left < 15 ? `Only ${left} seats left` : `${CASITA.SEATS_TOTAL} seats at the table`);
+  function seats(left) {
+    [...table.children].forEach((c, i) => c.classList.toggle('taken', i < CASITA.SEATS_TOTAL - left));
+    document.getElementById('count').textContent = left ? `${left} of ${CASITA.SEATS_TOTAL} seats open` : 'The casita is full';
+    document.querySelector('[data-seats-text]').textContent = !left ? 'The casita is full' : left === 1 ? 'Only 1 seat left' : left < 15 ? `Only ${left} seats left` : `${CASITA.SEATS_TOTAL} seats at the table`;
+  }
 
   // ── the postcard ──
   const pc = document.getElementById('pc');
@@ -591,57 +651,113 @@ const CASITA = {
   const totalEl = document.getElementById('total');
   const status = document.getElementById('status');
   const sendBtn = document.getElementById('sendBtn');
-  const maxQty = Math.min(CASITA.MAX_PER_ORDER, left);
   let qty = 1;
-  const render = () => { qtyEl.textContent = qty; totalEl.textContent = '$' + (qty * CASITA.PRICE); };
+  const render = () => { qtyEl.textContent = qty; totalEl.textContent = usd(qty * price); };
   document.getElementById('minus').onclick = () => { qty = Math.max(1, qty - 1); render(); };
   document.getElementById('plus').onclick = () => { qty = Math.min(Math.max(1, maxQty), qty + 1); render(); };
   render();
 
-  const flip = () => pc.classList.add('flip');
-  document.getElementById('turn').onclick = flip;
-  pc.querySelector('.front').addEventListener('click', e => { if (!e.target.closest('.turn')) flip(); });
-  const io = new IntersectionObserver(en => { if (en[0].isIntersecting) { setTimeout(flip, 1400); io.disconnect(); } }, { threshold: .55 });
-  io.observe(pc);
+  // It opens on the checkout side and turns both ways. The side facing away can't be tapped or tabbed into.
+  const front = pc.querySelector('.front'), turn = document.getElementById('turn'), turnBack = document.getElementById('turnBack');
+  const side = back => { pc.classList.toggle('flip', back); form.inert = !back; front.inert = back; };
+  const flip = () => side(true);
+  flip();
+  front.addEventListener('click', () => { flip(); turnBack.focus({ preventScroll: true }); });
+  turnBack.onclick = () => { side(false); turn.focus({ preventScroll: true }); };
 
-  if (soldOut) { sendBtn.disabled = true; sendBtn.textContent = 'The casita is full'; }
+  // ── live from Nexus: price, seats left, on sale or not ──
+  async function refresh() {
+    if (!window.NexusTickets) return;
+    const ev = await NexusTickets.event(CASITA.EVENT);
+    if (ev.state === 'on_sale') {
+      onSale = true; price = ev.price;
+      if (ev.left != null) { seats(ev.left); maxQty = Math.min(ev.limit, ev.left); }
+      qty = Math.min(qty, maxQty); render();
+    } else if (ev.state === 'closed') {
+      // Nexus stops selling when the seats run out, or when the evening starts
+      const over = Date.now() >= Date.parse('2027-01-16T18:00:00-08:00');
+      onSale = false;
+      if (!over) seats(0); else document.getElementById('count').textContent = 'Ticket sales have closed';
+      sendBtn.textContent = over ? 'Sales have closed' : 'The casita is full';
+    }
+    sendBtn.disabled = !onSale;
+  }
+  refresh();
 
   form.addEventListener('submit', e => {
     e.preventDefault();
     status.className = 'status';
-    const name = form.name.value.trim();
-    const email = form.email.value.trim();
-    if (!name || !/^\S+@\S+\.\S+$/.test(email)) {
-      status.className = 'status err';
-      status.textContent = 'Add your name and an email so your ticket knows where to go.';
-      (name ? form.email : form.name).focus();
-      return;
-    }
-    if (!CASITA.CHECKOUT_URL) {
-      status.textContent = 'Ticket sales open very soon. Check back shortly, your seat is waiting.';
-      return;
-    }
-    sendBtn.textContent = 'Sealing…';
-    pc.style.transition = 'transform .9s cubic-bezier(.6,0,.2,1), opacity .9s';
-    pc.style.transform = (pc.classList.contains('flip') ? 'rotateY(180deg) ' : '') + 'translateY(-40px) rotate(-4deg) scale(.92)';
-    pc.style.opacity = '.4';
-    const url = new URL(CASITA.CHECKOUT_URL);
-    url.searchParams.set('quantity', qty);
-    url.searchParams.set('name', name);
-    url.searchParams.set('email', email);
-    setTimeout(() => { location.href = url.href; }, 800);
+    const d = { name: form.elements.name.value.trim(), email: form.email.value.trim(), phone: form.phone.value.trim(), note: form.note.value.trim() };
+    const fail = (msg, field) => { status.className = 'status err'; status.textContent = msg; if (field) form.elements[field].focus(); };
+    if (!window.NexusTickets) return fail('The box office didn\'t load. Refresh the page, and pause your ad blocker if you use one.');
+    const wrong = NexusTickets.check(d);
+    if (wrong) return fail(wrong.message, wrong.field);
+    if (sendBtn.disabled) return;
+    sendBtn.disabled = true; sendBtn.textContent = 'Sealing…'; status.textContent = 'Saving your seats…';
+    const panel = document.getElementById('pay');
+    panel.classList.add('on');   // the payment form needs a visible box to load into
+    NexusTickets.checkout({ event: CASITA.EVENT, quantity: qty, ...d, mount: '#payment', onComplete: t => { pay = null; paid({ ...t, note: d.note }); refresh(); } })
+      .then(p => {
+        pay = p; status.textContent = '';
+        document.getElementById('buy').style.display = 'none';
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      })
+      .catch(err => { panel.classList.remove('on'); fail(err.message); if (err.soldOut) refresh(); })
+      .finally(() => { sendBtn.textContent = 'Seal & send ✉'; sendBtn.disabled = !onSale; });
   });
+  // ── a note to Nicole: it goes along with the ticket, or on its own ──
+  const noteEl = document.getElementById('noteText'), noteOnly = document.getElementById('noteOnly'), said = document.getElementById('noteSaid');
+  let sentNote = '';
+  noteEl.addEventListener('input', () => {
+    const n = noteEl.value.trim(), left = 400 - noteEl.value.length;
+    noteOnly.hidden = !n || n === sentNote; said.className = 'note-said'; said.textContent = left <= 60 ? `${left} characters left` : '';
+  });
+  noteOnly.onclick = async () => {
+    const n = noteEl.value.trim(), say = (t, bad) => { said.className = 'note-said' + (bad ? ' err' : ''); said.textContent = t; };
+    if (!window.NexusTickets || !NexusTickets.note) return say('That didn\'t load. Refresh the page and try again.', true);
+    noteOnly.disabled = true; noteOnly.textContent = 'Sending…'; say('');
+    const r = await NexusTickets.note({ event: CASITA.EVENT, note: n, name: form.elements.name.value.trim(), email: form.email.value.trim() });
+    noteOnly.disabled = false; noteOnly.textContent = 'Send just the note';
+    if (r.error) return say(r.error, true);
+    sentNote = n; noteOnly.hidden = true;
+    say('Your note is on its way to me. Thank you.');
+  };
+  document.getElementById('writeBack').onclick = () => {
+    flip(); noteEl.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    noteEl.focus({ preventScroll: true });
+  };
+  document.getElementById('payBack').onclick = () => {
+    if (pay) pay.close();   // frees the seats for someone else
+    pay = null;
+    document.getElementById('pay').classList.remove('on');
+    document.getElementById('buy').style.display = '';
+    document.getElementById('buy').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
 
-  // ── back from NEXUS: show the postcard ticket ──
-  if (confirmed) {
-    document.getElementById('buy').style.display = 'none';
-    document.getElementById('buyHead').style.display = 'none';
+  // ── the postcard ticket ──
+  const KEY = 'casita_ticket';
+  function showTicket(t) {
     document.getElementById('ticketWrap').classList.add('on');
-    const n = (params.get('name') || '').slice(0, 60);
-    if (n) document.getElementById('tName').textContent = n;
-    document.getElementById('tSeats').textContent = mine;
-    setTimeout(() => document.getElementById('seat').scrollIntoView({ behavior: 'smooth' }), 400);
+    document.getElementById('tName').textContent = t.name || 'a dear friend';
+    document.getElementById('tSeats').textContent = t.quantity;
+    document.getElementById('liveTicket').href = t.url;
+    showNote(t.note);
   }
+  function showNote(n) {
+    const dd = document.getElementById('tNote'); dd.textContent = n || ''; dd.hidden = !n; document.querySelector('.wrote-t').hidden = !n;
+  }
+  function paid(t) {
+    try { localStorage.setItem(KEY, JSON.stringify(t)); } catch (e) {}
+    document.getElementById('pay').classList.remove('on');
+    document.getElementById('buyHead').style.display = 'none';
+    showTicket(t);
+    document.getElementById('ticketWrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  // back again on the same phone: the postcard is still here, under the form
+  try {
+    const t = JSON.parse(localStorage.getItem(KEY));
+    if (t && /^https:\/\/nexusglobal\.info\/(#\/ticket\/|ticket\/#)/.test(t.url)) showTicket(t);
+  } catch (e) {}
   document.getElementById('printTicket').onclick = () => print();
 
   // ── sharing: always the clean invitation link ──
