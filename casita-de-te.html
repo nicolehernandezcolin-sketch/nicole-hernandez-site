@@ -284,18 +284,18 @@ main{overflow:hidden}
       <feGaussianBlur stdDeviation="1.4"/>
     </filter>
     <radialGradient id="pool" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#3d7fd1" stop-opacity=".22"/>
-      <stop offset=".7" stop-color="#3d7fd1" stop-opacity=".5"/>
-      <stop offset="1" stop-color="#1f4f9e" stop-opacity=".7"/>
+      <stop offset="0" stop-color="#3d7fd1" stop-opacity=".38"/>
+      <stop offset=".7" stop-color="#3d7fd1" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#1f4f9e" stop-opacity=".85"/>
     </radialGradient>
     <radialGradient id="pool2" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#8fbbec" stop-opacity=".18"/>
-      <stop offset=".75" stop-color="#8fbbec" stop-opacity=".5"/>
-      <stop offset="1" stop-color="#5a8fd6" stop-opacity=".65"/>
+      <stop offset="0" stop-color="#8fbbec" stop-opacity=".35"/>
+      <stop offset=".75" stop-color="#8fbbec" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#5a8fd6" stop-opacity=".85"/>
     </radialGradient>
     <radialGradient id="pool3" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#d9b3bd" stop-opacity=".15"/>
-      <stop offset="1" stop-color="#a7869b" stop-opacity=".45"/>
+      <stop offset="0" stop-color="#d9b3bd" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#a7869b" stop-opacity=".6"/>
     </radialGradient>
     <symbol id="painting" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice">
       <rect width="900" height="600" fill="#f4f1ea"/>
@@ -337,7 +337,7 @@ main{overflow:hidden}
   <!-- ═════ the invitation ═════ -->
   <section class="hero" aria-labelledby="t">
     <div class="washes" aria-hidden="true">
-      <svg viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice"><g filter="url(#watercolor)">
+      <svg viewBox="0 0 1200 900" preserveAspectRatio="none"><g filter="url(#watercolor)">
         <g class="paint in" style="--px:15%;--py:20%"><ellipse class="drift" cx="160" cy="150" rx="360" ry="240" fill="url(#pool2)"/></g>
         <g class="paint in" style="--px:90%;--py:80%"><ellipse class="drift b" cx="1080" cy="760" rx="340" ry="230" fill="url(#pool)" opacity=".55"/></g>
         <g class="paint in" style="--px:80%;--py:10%"><ellipse class="drift" cx="980" cy="70" rx="260" ry="120" fill="url(#pool3)"/></g>
@@ -370,7 +370,7 @@ main{overflow:hidden}
   <!-- ═════ the note ═════ -->
   <section class="note-sec" id="note">
     <div class="washes" aria-hidden="true">
-      <svg viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice"><g filter="url(#watercolor)">
+      <svg viewBox="0 0 1200 900" preserveAspectRatio="none"><g filter="url(#watercolor)">
         <g class="paint" style="--px:5%;--py:60%"><ellipse class="drift b" cx="80" cy="560" rx="320" ry="260" fill="url(#pool2)"/></g>
         <g class="paint" style="--px:95%;--py:30%"><ellipse class="drift" cx="1150" cy="250" rx="260" ry="200" fill="url(#pool3)"/></g>
       </g></svg>
@@ -401,6 +401,12 @@ main{overflow:hidden}
 
   <!-- ═════ the night ═════ -->
   <section class="night">
+    <div class="washes" aria-hidden="true">
+      <svg viewBox="0 0 1200 900" preserveAspectRatio="none"><g filter="url(#watercolor)">
+        <g class="paint" style="--px:95%;--py:20%"><ellipse class="drift" cx="1120" cy="200" rx="300" ry="240" fill="url(#pool2)"/></g>
+        <g class="paint" style="--px:5%;--py:85%"><ellipse class="drift b" cx="80" cy="760" rx="300" ry="220" fill="url(#pool)" opacity=".6"/></g>
+      </g></svg>
+    </div>
     <div class="wrap">
       <div class="center rv">
         <p class="eyebrow">Saturday, January 16</p>
@@ -420,7 +426,7 @@ main{overflow:hidden}
   <!-- ═════ seats + the postcard checkout ═════ -->
   <section class="studio" id="seat" aria-labelledby="seatTitle">
     <div class="washes" aria-hidden="true">
-      <svg viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice"><g filter="url(#watercolor)">
+      <svg viewBox="0 0 1200 900" preserveAspectRatio="none"><g filter="url(#watercolor)">
         <g class="paint" style="--px:10%;--py:20%"><ellipse class="drift" cx="160" cy="160" rx="340" ry="230" fill="url(#pool2)"/></g>
         <g class="paint" style="--px:95%;--py:40%"><ellipse class="drift b" cx="1100" cy="360" rx="300" ry="280" fill="url(#pool)" opacity=".6"/></g>
         <g class="paint" style="--px:25%;--py:95%"><ellipse class="drift b" cx="300" cy="840" rx="380" ry="200" fill="url(#pool)" opacity=".45"/></g>
