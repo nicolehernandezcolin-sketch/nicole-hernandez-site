@@ -21,6 +21,6 @@ python3 -m http.server 8433
 Shared styles and behaviour live in `assets/site.css` and `assets/site.js`.
 
 ## Inquiry form
-The contact, shop and Isla Reimagined forms send through `NH_SEND` in `assets/site.js` to the Nexus
-server (`site-message` in the nexus-app repo). That function decides who receives each form.
-
+The contact, shop and Isla Reimagined forms send through `NH_SEND` in `assets/site.js` to `supabase/functions/site-forms`,
+in this site's own Supabase project (`urzzppzbcpusosxzmgsw`). It emails inquiries@nicolehernandez.co.
+Casita de Té tickets are separate and run on Nexus.
